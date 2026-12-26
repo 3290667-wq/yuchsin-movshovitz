@@ -9,7 +9,7 @@ for f in sorted((F/'findings').glob('*.json')):
     except Exception as x: print('קובץ לא תקין',f,x)
 EXC=set(json.loads((F/'exclude.json').read_text())) if (F/'exclude.json').exists() else set()
 def host(u): return re.sub(r'^https?://(www\.)?','',u).split('/')[0]
-NM={'he.wikipedia.org':'ויקיפדיה','commons.wikimedia.org':'ויקישיתוף','toladot.blogspot.com':'תולדות ושורשים','isheiisrael.wordpress.com':'אישי ישראל','tsviain.wordpress.com':'אתר משפחת עין','onegshabbat.blogspot.com':'עונג שבת','amhasefer.wordpress.com':'עם הספר','geni.com':'אתר ג׳ני','kikar.co.il':'כיכר השבת','kfar-hasidim.org.il':'אתר כפר חסידים','shtetle.com':'אתר העיירות','machonkorot.co.il':'מכון קורות','evel.co.il':'רשימת הנפטרים','shimur.org':'שימור אתרים','ynet.co.il':'וואינט','kehilalinks.jewishgen.org':'קהילות, ג׳ואיש־ג׳ן','jewishgen.org':'ג׳ואיש־ג׳ן','en.wikipedia.org':'ויקיפדיה באנגלית','ru.wikipedia.org':'ויקיפדיה ברוסית'}
+NM={'gw.geneanet.org':'ספר משפחת אילן, ג׳ניאנט','loebtree.com':'אילן משפחות פלדמן','he.wikipedia.org':'ויקיפדיה','commons.wikimedia.org':'ויקישיתוף','toladot.blogspot.com':'תולדות ושורשים','isheiisrael.wordpress.com':'אישי ישראל','tsviain.wordpress.com':'אתר משפחת עין','onegshabbat.blogspot.com':'עונג שבת','amhasefer.wordpress.com':'עם הספר','geni.com':'אתר ג׳ני','kikar.co.il':'כיכר השבת','kfar-hasidim.org.il':'אתר כפר חסידים','shtetle.com':'אתר העיירות','machonkorot.co.il':'מכון קורות','evel.co.il':'רשימת הנפטרים','shimur.org':'שימור אתרים','ynet.co.il':'וואינט','kehilalinks.jewishgen.org':'קהילות, ג׳ואיש־ג׳ן','jewishgen.org':'ג׳ואיש־ג׳ן','en.wikipedia.org':'ויקיפדיה באנגלית','ru.wikipedia.org':'ויקיפדיה ברוסית'}
 def src(us):
     o=[];seen=set()
     for u in us or []:
