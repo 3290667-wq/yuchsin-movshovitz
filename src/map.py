@@ -23,7 +23,7 @@ for f in json.load(open(raw+'/ne_50m_admin_0_countries.json'))['features']:
     g=f['geometry']
     for poly in ([g['coordinates']] if g['type']=='Polygon' else g['coordinates']):
         for ring in poly: bd+=[d(s) for s in segs(ring)]
-T=[('mal','מלסטובקה',31.40,53.33,1,'end',-16,-12),('smo','סמולוביץ',28.09,54.03,0,'middle',0,-20),('par','פאריץ׳',29.42,52.80,0,'middle',0,38),('kal','קלווריה',23.22,54.41,0,'middle',0,-20),('shk','שקלוב',30.29,54.21,0,'middle',0,-20),('zur','זורביץ',30.55,53.25,0,'end',-14,30),('kos','קשטוקוביץ',32.05,53.35,0,'middle',14,42)]
+T=[('mal','מלסטובקה',31.40,53.33,1,'end',-16,-12),('smo','סמולוביץ',28.09,54.03,0,'middle',0,-20),('par','פאריץ׳',29.42,52.80,0,'middle',0,38),('kal','קלווריה',23.22,54.41,0,'middle',0,-20),('shk','שקלוב',30.29,54.21,0,'middle',0,-20),('zur','זורביץ',30.55,53.25,0,'end',-14,30),('nes','נשויז',26.68,53.22,1,'middle',0,42),('das','דשקובקה',30.26,53.73,0,'end',-14,8),('nov','נובוזיבקוב',31.93,52.53,0,'middle',0,38),('kos','קשטוקוביץ',32.05,53.35,0,'middle',14,42)]
 s=f'<svg class="map" viewBox="0 0 {W} {H:.0f}" role="img" aria-label="מפת עיירות המשפחה בבלארוס ובליטא"><g class="bd">'+''.join(f'<path d="{x}"/>' for x in bd)+'</g><g class="rv">'+''.join(f'<path d="{x}"/>' for x in rv)+'</g>'
 for id,n,lon,lat,big,a,dx,dy in T:
     x,y=P(lon,lat); s+=f'<g class="pt{" big" if big else ""}" data-p="{id}"><circle class="hit" cx="{x:.0f}" cy="{y:.0f}" r="42"/><circle class="dot" cx="{x:.0f}" cy="{y:.0f}" r="{13 if big else 8}"/><text x="{x+dx:.0f}" y="{y+dy:.0f}" style="text-anchor:{a}">{n}</text></g>'

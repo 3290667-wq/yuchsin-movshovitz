@@ -1,0 +1,8 @@
+const p=require('/home/amichai/arabic-book/node_modules/puppeteer');(async()=>{const b=await p.launch({args:['--no-sandbox']});const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message));g.on('response',r=>r.status()>=400&&console.log(r.status(),r.url()));await g.setViewport({width:390,height:844,isMobile:true,hasTouch:true});await g.goto(process.argv[2],{waitUntil:'networkidle0'});
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+await g.type('#q','הרצליה');await w(400);console.log(await g.$eval('#qn',e=>e.textContent));await g.evaluate(()=>document.querySelector('#anafim').scrollIntoView({behavior:'instant'}));await w(500);await g.screenshot({path:'/tmp/yuchsin/s1.png'});
+await g.evaluate(()=>{q.value='';q.oninput();document.querySelector('#arch').scrollIntoView({behavior:'instant'})});await w(1500);await g.screenshot({path:'/tmp/yuchsin/s2.png'});
+await g.evaluate(()=>document.querySelector('.fl [data-f="מצבה"]').click());await w(300);await g.evaluate(()=>[...document.querySelectorAll('.gal .th:not([hidden])')].find(t=>t.textContent.includes('רבקה')).click());await w(1200);await g.screenshot({path:'/tmp/yuchsin/s3.png'});
+await g.evaluate(()=>{lb.close();document.querySelector('#lifnei').scrollIntoView({behavior:'instant'})});await w(1200);await g.screenshot({path:'/tmp/yuchsin/s4.png'});
+await g.evaluate(()=>{pick('nes');document.querySelector('#ayarot').scrollIntoView({behavior:'instant'})});await w(500);await g.screenshot({path:'/tmp/yuchsin/s5.png'});
+await g.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));await w(300);console.log('overflow',await g.evaluate(()=>document.documentElement.scrollWidth-innerWidth));await b.close()})()
