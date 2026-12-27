@@ -88,6 +88,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         else: link(x,y)
     P[dr['8']]['s']='רבי אליהו גבריאלוב';P[dr['7']]['s']='רבי בנימין מנשויז'
     import family;family.add_family(P,add,link,dr,idx)
+    import unproven,saga;unproven.add_unproven(P,add,link,dr,idx);SAGA,SNAV=saga.saga(P,dr,unproven.by,idx)
     ME=[dr[str(k)] for k in range(9,0,-1)]
     P[dr['3']]['n']='מרדכי שלמה ורות מובשוביץ'
     # מי מופיע באיזה מסמך: רק שם מלא וחד־משמעי
@@ -172,9 +173,9 @@ def build(G,STRIPS,LIFNEI,HASAR):
     data=dict(P=P,D=dd,T=tl,L=pl,root=dr['9'],me=ME,groups=[['השושלת',[dr['9']]]]+[[grp[k],roots[k]] for k in range(3,len(roots))],ilan=dr['ilan'])
     J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
     (D/'data.js').write_text('DATA='+J(data));(D/'search.js').write_text('SRCH='+J(SR));(D/'map.js').write_text('MAP='+(S/'worldmap.json').read_text())
-    for f in('app.css','app.js'): (D/f).write_text((U/f).read_text())
+    (D/'app.css').write_text((U/'app.css').read_text()+(U/'saga.css').read_text());(D/'app.js').write_text((U/'app.js').read_text())
     v=hashlib.md5(b''.join((D/f).read_bytes() for f in('app.css','app.js','data.js','search.js','map.js'))).hexdigest()[:8]
-    tabs=[('ilan','אילן'),('arkhion','ארכיון'),('zman','ציר הזמן'),('mekomot','מקומות'),('sipur','הסיפור')]
+    tabs=[('ilan','אילן'),('saga','הסיפור'),('arkhion','ארכיון'),('zman','ציר הזמן'),('mekomot','מקומות'),('sipur','הדורות')]
     zoom=f'<div class="pill zm"><button data-z="-1" aria-label="הקטנה">{ic("minus")}</button><output>100%</output><button data-z="1" aria-label="הגדלה">{ic("plus")}</button></div><button class="pill rd fs" aria-label="מסך מלא">{ic("full")}</button>'
     seg=lambda n,o:f'<div class="pill seg" data-seg="{n}" role="group">'+''.join(f'<button data-v="{a}"{" class=on" if k==0 else ""}>{b}</button>' for k,(a,b) in enumerate(o))+'</div>'
     sel=lambda i,icn,lab,o:f'<label class="pill sel">{ic(icn)}<select id="{i}" aria-label="{lab}">'+''.join(f'<option value="{a}">{b}</option>' for a,b in o)+f'</select>{ic("down")}</label>'
@@ -185,10 +186,11 @@ def build(G,STRIPS,LIFNEI,HASAR):
 <section class="v sc" id="v-arkhion" aria-label="ארכיון" hidden><div id="gal"></div></section>
 <section class="v sc" id="v-zman" aria-label="ציר הזמן" hidden><ol id="tl"></ol></section>
 <section class="v" id="v-mekomot" aria-label="מקומות" hidden><svg id="map" aria-hidden="true"></svg><div id="pins"></div><p class="cr">מפה: Natural Earth</p></section>
-<section class="v sc" id="v-sipur" aria-label="הסיפור" hidden><div class="read" data-r="sipur"><h1>משפחת מובשוביץ</h1><p class="sub">תשעה דורות של לויים, מנשויז שברוסיה הלבנה ועד היום</p>{story}<p class="end">נבנה בדצמבר 2026. האיורים נוצרו במחשב ואינם תיעוד. מקור וזכויות של כל תמונה כתובים לצידה בארכיון.</p></div><div class="read" data-r="ktavim" hidden><h1>הכתבים</h1><p class="sub">השיר «ציון, ציון», סיפורים מספרי המשפחה, תיאורי העיירה ונוסחי מצבות</p><nav class="toc">{side}</nav>{tx}</div><div class="read" data-r="mekhkar" hidden><h1>המחקר</h1><p class="sub">כל מה שנמצא, גם מה שעוד לא הוכח</p>{res}</div></section>
+<section class="v sc" id="v-sipur" aria-label="הדורות" hidden><div class="read" data-r="sipur"><h1>משפחת מובשוביץ</h1><p class="sub">תשעה דורות של לויים, מנשויז שברוסיה הלבנה ועד היום</p>{story}<p class="end">נבנה בדצמבר 2026. האיורים נוצרו במחשב ואינם תיעוד. מקור וזכויות של כל תמונה כתובים לצידה בארכיון.</p></div><div class="read" data-r="ktavim" hidden><h1>הכתבים</h1><p class="sub">השיר «ציון, ציון», סיפורים מספרי המשפחה, תיאורי העיירה ונוסחי מצבות</p><nav class="toc">{side}</nav>{tx}</div><div class="read" data-r="mekhkar" hidden><h1>המחקר</h1><p class="sub">כל מה שנמצא, גם מה שעוד לא הוכח</p>{res}</div></section>
+<section class="v sc" id="v-saga" aria-label="סיפור המשפחה" hidden>{SAGA}</section>
 </main><nav id="tick" aria-label="פרקים"></nav><div class="fade"></div>
 <header><a class="pill wm" href="#ilan">משפחת מובשוביץ</a>
-<div class="mid" data-for="arkhion">{seg("gal",[("g","גלריה"),("i","אינדקס")])}</div><div class="mid" data-for="zman">{seg("tl",[("s","סיפורים"),("a","כל התאריכים")])}</div><div class="mid" data-for="mekomot">{seg("map",[("b","רוסיה הלבנה"),("i","ארץ ישראל"),("w","הכול")])}</div><div class="mid" data-for="sipur">{seg("read",[("sipur","הסיפור"),("ktavim","הכתבים"),("mekhkar","המחקר")])}</div>
+<div class="mid" data-for="ilan"><button class="pill lgd" id="qt" aria-pressed="true"><i class="sw"></i><span>בהיר: עדיין במחקר</span><small>הסתרה</small></button></div><div class="mid" data-for="saga">{SNAV}</div><div class="mid" data-for="arkhion">{seg("gal",[("g","גלריה"),("i","אינדקס")])}</div><div class="mid" data-for="zman">{seg("tl",[("s","סיפורים"),("a","כל התאריכים")])}</div><div class="mid" data-for="mekomot">{seg("map",[("b","רוסיה הלבנה"),("i","ארץ ישראל"),("w","הכול")])}</div><div class="mid" data-for="sipur">{seg("read",[("sipur","הדורות"),("ktavim","הכתבים"),("mekhkar","המחקר")])}</div>
 <button class="pill" id="so">{ic("search")}<span>חיפוש</span><kbd>/</kbd></button></header>
 <nav class="pill tabs" aria-label="ראשי">{"".join(f'<a href="#{a}">{b}</a>' for a,b in tabs)}</nav>
 <div class="tools"><div data-for="ilan">{sel("fd","layers","כמה דורות להציג",[(99,"כל הדורות"),(5,"5 דורות"),(6,"6 דורות"),(7,"7 דורות")])}{sel("fv","fan","צורת האילן",[("f","מניפה"),("l","רשימה")])}{zoom}</div><div data-for="arkhion">{sel("gk","filter","סוג הפריטים",[("",f"הכול, {len(DOCS)}")]+[(k,f"{KP[k]}, {sum(x['k']==k for x in DOCS)}") for k in site2.OR if any(x["k"]==k for x in DOCS)])}{zoom}</div><div data-for="zman">{zoom}</div><div data-for="mekomot">{zoom}</div><div data-for="sipur"><button class="pill" id="pr">{ic("print")}<span>הורדה</span></button></div></div>

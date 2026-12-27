@@ -6,7 +6,7 @@ const script=f=>new Promise(r=>document.head.append(Object.assign(document.creat
 const go=id=>{if(location.hash=='#'+id)route();else location.hash=id};
 const NS='http://www.w3.org/2000/svg',sv=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p&&p.append(n);return n};
 function initials(n){const w=n.replace(/^(הרב ד״ר|פרופ׳|הרבנית|הרב|רבי|סרן|השופט) /,'').replace(/\(.*?\)/g,'').replace(' הלוי','').split(/[ ,]+/).filter(Boolean);return w.length>1?w[0][0]+'״'+w[w.length-1][0]:w[0].slice(0,2)}
-const av=i=>{const p=P[i];return h('span',{class:'av','aria-hidden':'true'},p.im?h('img',{src:`media/${p.im}-t.webp`,alt:'',loading:'lazy'}):initials(p.s))};
+const av=i=>{const p=P[i];return h('span',{class:'av'+(p.q?' q':''),'aria-hidden':'true'},p.im?h('img',{src:`media/${p.im}-t.webp`,alt:'',loading:'lazy'}):initials(p.s))};
 const row=(i,note)=>h('button',{class:'fr',on:()=>go(i)},av(i),h('span',{},h('b',{},P[i].n),h('small',{},note||P[i].y)));
 
 /* הזזה וזום, משותף לאילן, למפה ולמסמכים */
@@ -22,24 +22,24 @@ function panzoom(el,{min,max,draw,tap}){
  const up=e=>{if(!pt.delete(e.pointerId))return;if(e.type=='pointerup'&&mv<=5&&!pt.size&&tap)tap(down,e)};addEventListener('pointerup',up);addEventListener('pointercancel',up);return o}
 
 /* אילן */
-const fan=$('#fan'),FG=sv('g',{},fan),node={};let fz,fit={k:1},span,FB,maxd=98;
+let showQ=true;const fan=$('#fan');{const p=sv('pattern',{id:'hq',width:7,height:7,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},sv('defs',{},fan));sv('rect',{width:7,height:7,fill:'#fdfdf8'},p);sv('rect',{width:1,height:7,fill:'#e4e4d8'},p)}const FG=sv('g',{},fan),node={};let fz,fit={k:1},span,FB,maxd=98;
 const TONE={};{const c=['#d3c9b8','#c9bda9','#bfe0b9','#cfe7c4','#a9d3bd','#b8cde2','#dfbfc6','#cdc3de','#e6d3ab','#bcd6da','#d9cfc6'];P[DATA.me[4]].ch.forEach((i,n)=>TONE[i]=c[n%c.length])}
 const SH={};
 function drawFan(){
  span=208;const A0=(span/2+90)*Math.PI/180,A1=(90-span/2)*Math.PI/180,R=[72,136,204,350,506,680,866,1064,1244,1404,1540];FG.replaceChildren();for(const k in node)delete node[k];
- const wt={},w=(i,d)=>{const c=d>=maxd?[]:P[i].ch;return wt[i]=Math.max(c.reduce((s,x)=>s+w(x,d+1),0),d<4?7:d<5?3.6:d<6?2.1:1)};w(DATA.root,0);let mx=0;FB=[0,0,0,0];
+ const kids=i=>P[i].ch.filter(x=>showQ||!P[x].q),wt={},w=(i,d)=>{const c=d>=maxd?[]:kids(i);return wt[i]=Math.max(c.reduce((s,x)=>s+w(x,d+1),0),P[i].q&&d?[0,15,7,4.6,3.2][d]||1.8:d<4?7:d<5?3.6:d<6?2.1:1)};w(DATA.root,0);let mx=0;FB=[0,0,0,0];
  const pol=(r,a)=>[r*Math.cos(a),-r*Math.sin(a)];
- (function rec(i,d,a0,a1,col){const p=P[i],g=sv('g',{class:'n','data-i':i},FG);col=TONE[i]||col;node[i]={g,d,a:(a0+a1)/2,r:d?(R[d-1]+R[d])/2:0};mx=Math.max(mx,R[d]);
+ (function rec(i,d,a0,a1,col){const p=P[i],g=sv('g',{class:p.q?'n q':'n','data-i':i},FG);col=TONE[i]||col;node[i]={g,d,a:(a0+a1)/2,r:d?(R[d-1]+R[d])/2:0};mx=Math.max(mx,R[d]);
   if(!d){sv('circle',{r:R[0]-7,fill:'#fffffc'},g);sv('path',{d:`M${-R[0]+7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${R[0]-7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${-R[0]+7} 0Z`,fill:'#fffffc'},g);sv('text',{y:-3,style:'font-size:22px'},g).textContent='רבי בנימין';sv('text',{y:18,class:'y',style:'font-size:14px'},g).textContent='אבי רבי אליהו'}
   else{const r0=R[d-1],r1=R[d],q=[pol(r0,a0),pol(r1,a0),pol(r1,a1),pol(r0,a1)].map(x=>x.map(v=>v.toFixed(1)).join(' ')),big=a0-a1>Math.PI?1:0;
    for(const [r,a] of [[r1,a0],[r1,a1],[r1,(a0+a1)/2]]){const z=pol(r,a);FB=[Math.min(FB[0],z[0]),Math.min(FB[1],z[1]),Math.max(FB[2],z[0]),Math.max(FB[3],z[1])]}
    sv('path',{d:`M${q[0]}L${q[1]}A${r1} ${r1} 0 ${big} 1 ${q[2]}L${q[3]}A${r0} ${r0} 0 ${big} 0 ${q[0]}Z`,fill:col,style:d>6?`fill-opacity:${1-(d-6)*.12}`:''},g);
-   const m=(a0+a1)/2,rm=(r0+r1)/2,[x,y]=pol(rm,m),arc=(a0-a1)*rm,dp=r1-r0-16;let rot=-m*180/Math.PI;if(Math.cos(m)<0)rot+=180;const ring=d<3;if(ring)rot=90-m*180/Math.PI;
+   const m=(a0+a1)/2,rm=(r0+r1)/2,[x,y]=pol(rm,m),arc=(a0-a1)*rm,dp=r1-r0-16;let rot=-m*180/Math.PI;if(Math.cos(m)<0)rot+=180;const ring=d<3&&!p.q;if(ring)rot=90-m*180/Math.PI;
    const cap=[0,21,23,25,22,20,17,15.500,15][d]||14,ws=p.s.split(' ');let ln=[p.s];const len=l=>Math.max(...l.map(t=>t.length));let f=ring?cap:Math.min(cap,dp/(len(ln)*.47),arc*.72);
    if(!ring&&ws.length>1&&f<cap*.93&&arc>cap*2.1){let b=null;for(let j=1;j<ws.length;j++){const c=[ws.slice(0,j).join(' '),ws.slice(j).join(' ')];if(!b||len(c)<len(b))b=c}const f2=Math.min(cap,dp/(len(b)*.47),arc*.38);if(f2>f){ln=b;f=f2}}
    const ys=p.ys&&!ring&&arc>f*(ln.length+1)*1.12,n=ln.length+(ys?.8:0),t=sv('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`},g);let yy=-(n-1)*f*.54+f*.32;
    ln.forEach(s=>{sv('text',{y:yy.toFixed(1),style:`font-size:${f.toFixed(1)}px`},t).textContent=s;yy+=f*1.08});if(ys)sv('text',{y:(yy-f*.12).toFixed(1),class:'y',style:`font-size:${(f*.72).toFixed(1)}px`},t).textContent=p.ys}
-  if(d<maxd){let a=a0;const s=p.ch.reduce((s,x)=>s+wt[x],0);p.ch.forEach((c,n)=>{const b=a-(a0-a1)*wt[c]/s;rec(c,d+1,a,b,d==2?['#e9e5da','#e4dfd2','#dcd6c7','#e9e5da'][n%4]:d<2?['#f0ede3','#ebe7dc'][d]:col);a=b})}
+  if(d<maxd){let a=a0;const ks=kids(i),s=ks.reduce((s,x)=>s+wt[x],0);ks.forEach((c,n)=>{const b=a-(a0-a1)*wt[c]/s;rec(c,d+1,a,b,d==2?['#e9e5da','#e4dfd2','#dcd6c7','#e9e5da'][n%4]:d<2?['#f0ede3','#ebe7dc'][d]:col);a=b})}
  })(DATA.root,0,A0,A1,'#e4e0d5');
  if(span>180){FB[1]=-mx;FB[0]=-mx;FB[2]=mx}
 }
@@ -49,7 +49,8 @@ function toNode(i){const n=node[i];if(!n)return;const k=Math.max(fz.s.k,mob()?1.
 function path(i){const o=[];while(i){o.unshift(i);i=P[i].p}return o}
 function mark(i){$$('.pa,.se',fan).forEach(g=>g.classList.remove('pa','se'));fan.classList.toggle('dim',!!(i&&node[i]));if(i&&node[i]){path(i).forEach(x=>node[x]&&node[x].g.classList.add('pa'));node[i].g.classList.add('se');FG.append(node[i].g)}}
 const tip=$('#tip');fan.addEventListener('pointermove',e=>{const g=e.pointerType=='mouse'&&!e.buttons&&e.target.closest('.n');tip.hidden=!g;if(g){tip.textContent=P[g.dataset.i].n;tip.style.left=Math.max(110,Math.min(innerWidth-110,e.clientX))+'px';tip.style.top=e.clientY+'px'}});fan.addEventListener('pointerleave',()=>tip.hidden=true);
-const list=$('#list');function drawList(){if(list.firstChild)return;const rec=(i,d)=>{list.append(h('button',{class:'row',style:'--d:'+Math.min(d,mob()?5:9),on:()=>go(i)},av(i),h('span',{},h('b',{},P[i].n),h('small',{},P[i].y))));P[i].ch.forEach(c=>rec(c,d+1))};DATA.groups.forEach(([t,r])=>{list.append(h('h2',{},t));r.forEach(i=>rec(i,0))});list.append(h('h2',{},'הורי סבתא רות'));rec(DATA.ilan,0)}
+const list=$('#list');function drawList(){if(list.firstChild)return;const rec=(i,d)=>{list.append(h('button',{class:P[i].q?'row q':'row',style:'--d:'+Math.min(d,mob()?5:9),on:()=>go(i)},av(i),h('span',{},h('b',{},P[i].n),h('small',{},P[i].y))));P[i].ch.forEach(c=>rec(c,d+1))};DATA.groups.forEach(([t,r])=>{list.append(h('h2',{},t));r.forEach(i=>rec(i,0))});list.append(h('h2',{},'הורי סבתא רות'));rec(DATA.ilan,0)}
+$('#qt').onclick=e=>{showQ=!showQ;e.currentTarget.setAttribute('aria-pressed',showQ);$('small',e.currentTarget).textContent=showQ?'הסתרה':'הצגה';drawFan();mark(cur);fitFan(400)};
 $('#fd').onchange=e=>{maxd=+e.target.value-1;drawFan();fitFan(500)};$('#fv').onchange=e=>{const l=e.target.value=='l';if(l)drawList();list.hidden=!l;fan.toggleAttribute('hidden',l);document.body.classList.toggle('lst',l)};
 
 /* חלונית */
@@ -62,7 +63,7 @@ function person(i){const p=P[i],b=h('div'),w=path(i),tb=h('div',{class:'tb'});
  const so=()=>p.src.length?[h('ul',{class:'sl'},...p.src.map(([t,u])=>h('li',{},h('a',{href:u,rel:'noopener',target:'_blank'},t))))]:i[0]=='f'?[h('p',{},'נמסר מעמיחי, דצמבר 2026.')]:[h('p',{},'המקורות של הדור הזה מפורטים בתוך הסיפור ובדף המחקר.'),h('a',{class:'more',href:'#mekorot'},'לרשימת המקורות')];
  [['הסיפור',story],['משפחה',fam],['מקורות',so]].forEach(([t,f],n)=>tb.append(h('button',{class:n?'':'on',on:e=>{$$('button',tb).forEach(x=>x.classList.toggle('on',x==e.currentTarget));b.replaceChildren(...f())}},t)));b.append(...story());
  const way=h('div',{class:'way'});w.forEach((x,n)=>{if(n)way.append(h('span',{'aria-hidden':'true'},'‹'));way.append(x==i?P[x].s:h('button',{on:()=>go(x)},P[x].s))});
- panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',contact(i),tb,b)}
+ panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',p.q?h('div',{class:'qb'},h('i',{class:'sw'}),h('div',{},h('b',{},'עדיין במחקר, לא הוכח'),h('p',{},p.q))):'',contact(i),tb,b)}
 
 /* פרטי קשר: הציבוריים גלויים, הפרטיים מוצפנים ונפתחים בקוד המשפחה */
 let CT=null;const KK='yuchsin-code';
@@ -90,7 +91,7 @@ function show(){const x=D[vl[vc]];vz.set(0,0,1);vm.src=`media/${x.id}.webp`;vm.a
 const step=d=>{vc=(vc+d+vl.length)%vl.length;show()};$('#vp').onclick=()=>step(-1);$('#vq').onclick=()=>step(1);$('#vx').onclick=()=>vw.close();$('#vi').onclick=e=>{e.currentTarget.classList.toggle('on',vw.classList.toggle('inf'));vz.set(0,0,1)};
 vw.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')step(1);if(e.key=='ArrowRight')step(-1)});vw.addEventListener('close',()=>{const x=decodeURIComponent(location.hash.slice(1));if(D.some(d=>d.id==x))history.replaceState(null,'','#'+tab)});
 let sx=0,sn=0;vs.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sn=e.touches.length},{passive:true});vs.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(sn==1&&vz.s.k<1.02&&Math.abs(d)>60)step(d>0?1:-1)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(b)view(+b.dataset.doc,$$('[data-doc]',b.closest('.read')).map(x=>+x.dataset.doc))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(b)view(+b.dataset.doc,$$('[data-doc]',b.closest('.read,#v-saga')).map(x=>+x.dataset.doc))});
 
 /* ציר הזמן */
 const tl=$('#tl');let tm='s';
@@ -113,6 +114,9 @@ function read(r){rd=r;$$('.read').forEach(x=>x.hidden=x.dataset.r!=r);const cs=$
 function spy(){const cs=$$(`.read[data-r=${rd}] .chap`);let k=0;cs.forEach((c,n)=>{if(c.getBoundingClientRect().top<innerHeight*.4)k=n});$$('a',tick).forEach((a,n)=>a.classList.toggle('on',n==k))}
 vsip.addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});$('#pr').onclick=()=>{$$('img[loading=lazy]',vsip).forEach(i=>i.loading='eager');Promise.race([Promise.all($$(`.read[data-r=${rd}] img`).map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,6000))]).then(()=>print())};
 
+/* הסיפור: הפנינים בסרגל מתמלאות עם הקריאה */
+const vsg=$('#v-saga'),nks=$$('.nk a'),schs=$$('.sch');const thread=()=>{let k=-1;schs.forEach((c,n)=>{if(c.getBoundingClientRect().top<innerHeight*.45)k=n});nks.forEach((a,n)=>{a.classList.toggle('in',n<=k);a.classList.toggle('on',n==k)})};vsg.addEventListener('scroll',()=>requestAnimationFrame(thread),{passive:true});
+
 /* סרגלים */
 const Z={arkhion:1,zman:1};function out(t,k){const o=$(`.tools [data-for=${t}] output`);if(o)o.textContent=Math.round(k*100)+'%'}
 $$('.zm button').forEach(b=>b.onclick=()=>{const u=+b.dataset.z>0;if(b.closest('#vw'))return vz.by(u?1.5:1/1.5,null,null,250);if(tab=='ilan')fz.by(u?1.4:1/1.4,null,null,250);else if(tab=='mekomot')mz.by(u?1.6:1/1.6,null,null,250);else if(tab=='arkhion'){const c=+getComputedStyle(gal).getPropertyValue('--c');gc=Math.max(2,Math.min(10,c+(u?-1:1)));gal.style.setProperty('--c',gc);out(tab,6/gc)}else{Z.zman=Math.max(.7,Math.min(1.6,Z.zman+(u?.1:-.1)));tl.style.zoom=Z.zman;out(tab,Z.zman)}});
@@ -121,7 +125,7 @@ function seg(n,v){const s=$(`[data-seg=${n}]`);$$('button',s).forEach(b=>b.class
 $$('[data-seg] button').forEach(b=>b.onclick=()=>{const n=b.parentNode.dataset.seg,v=b.dataset.v;if(n=='read')return go(v);seg(n,v);if(n!='map')$('#v-'+tab).scrollTop=0});
 
 /* ניווט */
-let tab=null;const TABS=['ilan','arkhion','zman','mekomot','sipur'];
+let tab=null;const TABS=['ilan','saga','arkhion','zman','mekomot','sipur'];
 async function open(t){if(t!=tab){tab=t;document.body.dataset.tab=t;TABS.forEach(x=>$('#v-'+x).hidden=x!=t);$$('.tabs a').forEach(a=>{const o=a.hash=='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$$('[data-for]').forEach(d=>d.hidden=d.dataset.for!=t);tip.hidden=true;
  if(t=='ilan'){if(!FG.firstChild){drawFan();fitFan(0)}}if(t=='arkhion'&&!gal.firstChild)drawGal();if(t=='zman'&&!tl.firstChild)drawTl();if(t=='sipur'&&!tick.firstChild)read('sipur');if(t=='arkhion')out(t,6/+getComputedStyle(gal).getPropertyValue('--c'))}
  if(t=='mekomot')await drawMap()}
@@ -130,6 +134,7 @@ async function route(){const x=decodeURIComponent(location.hash.slice(1))||'ilan
  pan.hidden=true;mark();$$('.on',pins).forEach(b=>b.classList.remove('on'));cur=null;
  if(x=='ktavim'||x=='mekhkar'||x=='sipur'){await open('sipur');seg('read',x);vsip.scrollTop=0;return}
  if(TABS.includes(x)){await open(x);return}
+ if(/^sg-\d+$/.test(x)){await open('saga');document.getElementById(x).scrollIntoView();return}
  if(x.startsWith('m-')){await open('mekomot');place(x.slice(2));return}
  if(/^e\d+$/.test(x)){await open('zman');if(tm!='s')seg('tl','s');const t=document.getElementById(x);t&&t.scrollIntoView({block:'center'});return}
  const d=D.findIndex(q=>q.id==x);if(d>=0){if(!tab)await open('arkhion');view(d);return}
