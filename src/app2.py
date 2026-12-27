@@ -137,7 +137,9 @@ def build(G,STRIPS,LIFNEI,HASAR):
     tx=side='';cur='';tid=0;texts=[]
     for sl in ['hochman-song','ateret-yisrael','books-old','malastovka','archives','nesvizh','karol','daniel-israel']:
         for t in FD[sl].get('texts',[]):
-            tid+=1;i='smolovitz' if 'סמולוביץ' in t['title'] else f't{tid}';texts.append((i,t))
+            if t.get('id'): i=t['id']  # מזהה קבוע, לא מזיז את #tN
+            else: tid+=1;i='smolovitz' if 'סמולוביץ' in t['title'] else f't{tid}'
+            texts.append((i,t))
             if sl!=cur: cur=sl;side+=f'<b>{e(TOPIC[sl])}</b>'
             ru=' dir="ltr" lang="ru"' if len(re.findall('[а-я]',t['text']))>100 else ''
             side+=f'<a href="#{i}">{e(t["title"])}</a>'
