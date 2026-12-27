@@ -69,9 +69,6 @@ function person(i){const p=P[i],b=h('div'),w=path(i),tb=h('div',{class:'tb'});
 /* פרטי קשר: גלויים לכולם, בלי קוד (עמיחי, 27.12.2026). הטלפונים הפרטיים ב-tel.js, שלא נכנס לגיט */
 const ctRow=([t,tel,mail,url])=>{const n=(tel||'').replace(/\D/g,''),wa=/^05/.test(n);return h('div',{class:'cx'},h('b',{},t),h('span',{},tel?h('a',{href:'tel:'+tel.replace(/[^\d+*]/g,''),dir:'ltr'},tel):'',wa?h('a',{href:'https://wa.me/972'+n.slice(1),rel:'noopener',target:'_blank'},'וואטסאפ'):'',mail?h('a',{href:'mailto:'+mail,dir:'ltr'},mail):'',url?h('a',{href:url,rel:'noopener',target:'_blank'},'לאתר'):''))};
 function contact(i){const p=P[i];if(!p.ct&&!p.lk)return '';const box=h('div',{class:'ctb'},h('h3',{},'יצירת קשר'),...(p.ct||[]).map(ctRow));if(p.lk){const show=()=>box.append(...((window.TEL||{})[i]||[]).map(ctRow));window.TEL?show():script('tel.js').then(show)}return box}
- const inp=h('input',{type:'text',placeholder:'קוד המשפחה','aria-label':'קוד המשפחה',autocomplete:'off',autocapitalize:'none',spellcheck:'false',dir:'ltr'}),er=h('p',{role:'status'}),f=h('form',{},inp,h('button',{class:'dkb'},'פתיחה'));
- f.onsubmit=async ev=>{ev.preventDefault();er.textContent='פותח';const c=inp.value.trim().toLowerCase();try{await unlock(c);try{localStorage.setItem(KK,c)}catch{}show()}catch{er.textContent='הקוד לא נכון. אפשר לבקש אותו מעמיחי.'}};
- sl.append(h('p',{},'הטלפון הפרטי נפתח בקוד המשפחה.'),f,er);let sv0;try{sv0=localStorage.getItem(KK)}catch{}if(sv0)unlock(sv0).then(show,()=>{});return box}
 
 /* ארכיון */
 const gal=$('#gal');let gm='g',gc=0;
