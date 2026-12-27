@@ -6,6 +6,7 @@
 - src/build.py: הדורות (רשימה G), קורא ל-src/app2.py שבונה את index.html, data.js, search.js, map.js. src/ui/app.css, app.js: עיצוב והתנהגות. src/timeline.py, src/extra.py, src/tree.txt: תוכן. מ-src/pages.py נשארו בשימוש רק פונקציות עזר.
 - מקום חדש במפה: רשימת GEO ב-app2.py. רקע המפה: src/worldmap.py.
 - קישורים: #p12, #dor-6, #m-mal, #e3, מזהה מסמך, #t1, #r5. הדפים הישנים (anashim.html ועוד) מפנים לכאן.
+- src/census.py: טבלאות המפקדים מ-research/sources/*.md. קובצי PDF להורדה: רשימה ב-app2.py.
 - אדם, מסמך או כתב חדש ב-research/findings נכנס לאתר לבד; אדם שאינו ב-tree.txt מופיע ב«המחקר».
 - research/art: איורי ג'מיני (7 קריאות, אושר 27.12). ריצה נוספת דורשת אישור חדש. איור תמיד מסומן כאיור.
 - לא נכנסים: פרטי קטינים ואנשים פרטיים חיים.

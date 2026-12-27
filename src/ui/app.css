@@ -96,3 +96,7 @@ header{inset-block-start:calc(12px + env(safe-area-inset-top))}.wm{font-size:19p
 #sd{margin-top:12px;max-height:calc(100dvh - 24px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{html,body{overflow:visible;height:auto}header,.tabs,.tools,.fade,#tick,#pan,.v:not(#v-sipur),.p .i{display:none!important}.v{position:static;overflow:visible}.read{padding:0;max-width:none;font-size:12.5pt}figure{break-inside:avoid}.strip{flex-wrap:wrap;overflow:visible}figure img{max-height:300px}}
+.tw{overflow-x:auto;margin:10px 0 22px;border:1px solid rgba(0,0,0,.12);border-radius:12px}
+.tw table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.45}
+.tw th,.tw td{padding:8px 10px;text-align:right;vertical-align:top;border-bottom:1px solid rgba(0,0,0,.08)}
+.tw th{font-weight:600;white-space:nowrap}.tw tr:last-child td{border-bottom:0}
