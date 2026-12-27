@@ -3,6 +3,7 @@
 רבי אביגדור גבריאלוב@noach-sons
 # בני רבי נח
 רבי יוסף אליהו הלוי רייז@books-old
+ שפרה קונין@books-old
 רבי ישראל יעקב@books-old
 רבי בנימין הלוי מובשוביץ@books-old
 רבי אליעזר הלוי מובשוביץ@books-old
@@ -14,6 +15,7 @@
 # בני רבי מרדכי שלמה ממלסטובקה
 יוכבד אלינסון@berman-ellinson
  יהודה אלינסון@berman-ellinson
+ נח אלינסון@berman-ellinson
  משה אלינסון@berman-ellinson
  בנימין אלינסון@naturalization
 הרב בנימין מובשוביץ@binyamin-yerucham
@@ -44,6 +46,7 @@
 הרב ישראל מובשוביץ@daniel-israel
  מלכה קונין@daniel-israel
  אליהו קונין@daniel-israel
+ נח ומרדכי שלמה@daniel-israel
 הרב יוסף אליהו הלוי מובשוביץ@yosef-eliyahu
  משפחת גריצן@yosef-eliyahu
  לאה זלץ@ye-children
