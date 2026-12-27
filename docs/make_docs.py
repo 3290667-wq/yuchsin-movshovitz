@@ -2,7 +2,7 @@
 """בונה את docs/ממצאים.md מתוך research/findings/*.json. הרצה: python3 docs/make_docs.py"""
 import json,glob,os,re
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-T={'archives':'ארכיונים ומפקדים','ateret-yisrael':'הספר «עטרת ישראל»','berman-ellinson':'ברמן ואלינסון, הבנות','binyamin-yerucham':'הרב בנימין והרב ירוחם','books-old':'ספרי המשפחה הישנים','daniel-israel':'הרב דניאל והרב ישראל','deep-roots':'הדורות שלפני רבי אליהו','edelstein':'משפחת אדלשטיין','hochman-song':'רבי מרדכי הוכמן והשיר','ilan':'סבתא רות, משפחת אילן ופלדמן','karol':'משפחת קרול','malastovka':'מלסטובקה','nesvizh':'נשויז','noach-sons':'בני רבי נח','towns':'עיירות המשפחה','ye-children':'ילדי הרב יוסף אליהו','yosef-eliyahu':'הרב יוסף אליהו מבת שלמה'}
+T={'naturalization':'תיקי ההתאזרחות','archives':'ארכיונים ומפקדים','ateret-yisrael':'הספר «עטרת ישראל»','berman-ellinson':'ברמן ואלינסון, הבנות','binyamin-yerucham':'הרב בנימין והרב ירוחם','books-old':'ספרי המשפחה הישנים','daniel-israel':'הרב דניאל והרב ישראל','deep-roots':'הדורות שלפני רבי אליהו','edelstein':'משפחת אדלשטיין','hochman-song':'רבי מרדכי הוכמן והשיר','ilan':'סבתא רות, משפחת אילן ופלדמן','karol':'משפחת קרול','malastovka':'מלסטובקה','nesvizh':'נשויז','noach-sons':'בני רבי נח','towns':'עיירות המשפחה','ye-children':'ילדי הרב יוסף אליהו','yosef-eliyahu':'הרב יוסף אליהו מבת שלמה'}
 def s(x):
     if isinstance(x,list): return ' · '.join(map(s,x))
     if isinstance(x,dict): return ' – '.join(s(v) for v in x.values() if v)
