@@ -205,7 +205,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
 <section class="v sc" id="v-sipur" aria-label="הדורות" hidden><div class="read" data-r="sipur"><h1>משפחת מובשוביץ</h1><p class="sub">תשעה דורות של לויים, מנשויז שברוסיה הלבנה ועד היום</p>{story}<p class="end">נבנה בדצמבר 2026. האיורים נוצרו במחשב ואינם תיעוד. מקור וזכויות של כל תמונה כתובים לצידה בארכיון.</p></div><div class="read" data-r="ktavim" hidden><h1>הכתבים</h1><p class="sub">השיר «ציון, ציון», סיפורים מספרי המשפחה, תיאורי העיירה ונוסחי מצבות</p><nav class="toc">{side}</nav>{tx}</div><div class="read" data-r="mekhkar" hidden><h1>המחקר</h1><p class="sub">כל מה שנמצא, גם מה שעוד לא הוכח</p>{res}</div></section>
 <section class="v sc" id="v-saga" aria-label="סיפור המשפחה" hidden>{SAGA}</section>
 </main><nav id="tick" aria-label="פרקים"></nav><div class="fade"></div>
-<header><a class="pill wm" href="#ilan">משפחת מובשוביץ</a>
+<header><a class="wm" href="#ilan">משפחת מובשוביץ</a>
 <div class="mid" data-for="ilan"><button class="pill lgd" id="qt" aria-pressed="true"><i class="sw"></i><span>בהיר: עדיין במחקר</span><small>הסתרה</small></button></div><div class="mid" data-for="saga">{SNAV}</div><div class="mid" data-for="arkhion">{seg("gal",[("g","גלריה"),("i","אינדקס")])}</div><div class="mid" data-for="zman">{seg("tl",[("s","סיפורים"),("a","כל התאריכים")])}</div><div class="mid" data-for="mekomot">{seg("map",[("b","רוסיה הלבנה"),("i","ארץ ישראל"),("w","הכול")])}</div><div class="mid" data-for="sipur">{seg("read",[("sipur","הדורות"),("ktavim","הכתבים"),("mekhkar","המחקר")])}</div>
 <button class="pill" id="so">{ic("search")}<span>חיפוש</span><kbd>/</kbd></button></header>
 <nav class="pill tabs" aria-label="ראשי">{"".join(f'<a href="#{a}">{b}</a>' for a,b in tabs)}</nav>

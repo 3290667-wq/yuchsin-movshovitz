@@ -115,7 +115,7 @@ function spy(){const cs=$$(`.read[data-r=${rd}] .chap`);let k=0;cs.forEach((c,n)
 vsip.addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});$('#pr').onclick=()=>{$$('img[loading=lazy]',vsip).forEach(i=>i.loading='eager');Promise.race([Promise.all($$(`.read[data-r=${rd}] img`).map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,6000))]).then(()=>print())};
 
 /* הסיפור: הפנינים בסרגל מתמלאות עם הקריאה */
-const vsg=$('#v-saga'),nks=$$('.nk a'),schs=$$('.sch');const thread=()=>{let k=-1;schs.forEach((c,n)=>{if(c.getBoundingClientRect().top<innerHeight*.45)k=n});nks.forEach((a,n)=>{a.classList.toggle('in',n<=k);a.classList.toggle('on',n==k)})};vsg.addEventListener('scroll',()=>requestAnimationFrame(thread),{passive:true});
+const vsg=$('#v-saga'),nks=$$('.nk a'),schs=$$('.sch');const thread=()=>{let k=-1;schs.forEach((c,n)=>{if(c.getBoundingClientRect().top<innerHeight*.45)k=n});nks.forEach((a,n)=>{a.classList.toggle('in',n<=k);a.classList.toggle('on',n==k)});document.body.classList.toggle('past',vsg.scrollTop>innerHeight*.9)};vsg.addEventListener('scroll',()=>requestAnimationFrame(thread),{passive:true});
 
 /* סרגלים */
 const Z={arkhion:1,zman:1};function out(t,k){const o=$(`.tools [data-for=${t}] output`);if(o)o.textContent=Math.round(k*100)+'%'}
