@@ -45,6 +45,7 @@
  מלכה קונין@daniel-israel
  אליהו קונין@daniel-israel
 הרב יוסף אליהו הלוי מובשוביץ@yosef-eliyahu
+ משפחת גריצן@yosef-eliyahu
  לאה זלץ@ye-children
   הרב יצחק זאב זלץ@ye-children
  הרב שמואל דוד@ye-children
@@ -129,6 +130,7 @@
 # המשפחה של סבתא רות
 אברהם יעקב פלדמן@ilan
  נחום משה@ilan
+  שרה רבקה@ilan
   יצחק אילן@ilan
    דינה אילן@ilan
    השופט מנחם@ilan
