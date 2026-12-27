@@ -1,2 +1,9 @@
 # אילן יוחסין משפחת מובשוביץ
-בנייה: python3 src/build.py (הדורות ברשימה G). פריסה: sudo cp -r dist/. /opt/yuchsin/ . כתובת: https://mazkira.de/mishpacha-4476e4729a/ (פרטי, לא נבדק לנטפרי). מקורות גולמיים: sources/.
+בנייה: python3 src/build.py. פריסה: sudo cp -r dist/. /opt/yuchsin/ . כתובת: https://mazkira.de/mishpacha-4476e4729a/ (פרטי, לא נבדק לנטפרי). מקורות גולמיים: sources/.
+
+מבנה (עוצב מחדש 27.12.2026), 7 דפים:
+- src/build.py: הדורות (רשימה G). src/pages.py: כל הדפים, החיפוש ועץ המניפה. src/timeline.py: ציר הזמן. src/extra.py: לפני רבי אליהו, מה חסר, תמונות לכל דור. src/tree.txt: סדר האנשים.
+- src/ui/app.css, app.js: עיצוב והתנהגות. src/page.html: הדף הישן, לא בשימוש.
+- אדם, מסמך, כתב או מקום חדש ב-research/findings נכנס לאתר לבד; אדם שאינו ב-tree.txt מופיע בדף «המחקר».
+- research/art: איורי ג'מיני (7 קריאות, אושר 27.12). ריצה נוספת דורשת אישור חדש. איור תמיד מסומן כאיור.
+- לא נכנסים: פרטי קטינים ואנשים פרטיים חיים.
