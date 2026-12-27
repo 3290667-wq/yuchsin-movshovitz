@@ -43,6 +43,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
     def add(i,n,y='',**k): P[i]=dict(id=i,n=n,s=k.pop('s',None) or short(n),y=y,ys=k.pop('ys',None) if 'ys' in k else yrs(y),ch=[],**k);return i
     def link(a,b): P[a]['ch'].append(b);P[b]['p']=a
     # הצאצאים מתוך tree.txt; המספור pN זהה לגרסה הקודמת כדי שקישורים ישנים יעבדו
+    SPLIT='מרדכי שלמה, בן הרב ישראל' # פוצל מ-p47 ומקבל p47b, כדי לא להזיז את שאר המספרים
     roots=[];grp=[];c=0;st=[]
     for ln in (S/'tree.txt').read_text().split('\n'):
         if not ln.strip(): continue
@@ -51,7 +52,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         dep=len(ln)-len(ln.lstrip());k,sl=ln.strip().split('@')
         p=next((p for p in FD[sl]['people'] if p['name'].startswith(k)),None)
         if not p: print('חסר באילן',ln);continue
-        c+=1;i=add(f'p{c}',p['name'],p.get('years') or '',h='<p>'+e(clean(p.get('bio')))+'</p>'+lv(p.get('level')),src=srcs(p.get('sources')),im=PORT.get(k))
+        c+=k!=SPLIT and not p.get('id');i=add(p.get('id') or (f'p{c}b' if k==SPLIT else f'p{c}'),p['name'],p.get('years') or '',h='<p>'+e(clean(p.get('bio')))+'</p>'+lv(p.get('level')),src=srcs(p.get('sources')),im=PORT.get(k))
         if p.get('spouse') and not p.get('living'): P[i]['sp']=clean(p['spouse'])
         while st and st[-1][0]>=dep: st.pop()
         if st: link(st[-1][1],i)
@@ -90,12 +91,27 @@ def build(G,STRIPS,LIFNEI,HASAR):
     import family;family.add_family(P,add,link,dr,idx)
     import unproven,saga;unproven.add_unproven(P,add,link,dr,idx);SAGA,SNAV=saga.saga(P,dr,unproven.by,idx)
     ME=[dr[str(k)] for k in range(9,0,-1)]
+    # תמונת כרטיס (portrait במסמך) ופרטי קשר ציבוריים (contact באדם) מתוך הממצאים
+    byn={}
+    for i,p in P.items(): byn.setdefault(p['n'],i)
+    for d in FD.values():
+        for x in d.get('docs',[]):
+            i=byn.get(x.get('portrait'));k=pathlib.Path(x['file']).stem
+            if i and k in IX and not P[i].get('im'):
+                P[i]['im']=k
+                if x.get('face'): # חיתוך לפנים: מרכז ורוחב כחלק מרוחב התמונה
+                    from PIL import Image
+                    im=Image.open(S.parent/'research'/x['file']).convert('RGB');fx,fy,fs=x['face'];z=min(im.height,fs*im.width);a=max(0,min(im.width-z,fx*im.width-z/2));b=max(0,min(im.height-z,fy*im.height-z/2))
+                    im.crop(tuple(map(int,(a,b,a+z,b+z)))).resize((240,240)).save(D/'media'/(k+'-a-t.webp'),quality=84);P[i]['im']=k+'-a'
+        for p in d.get('people',[]):
+            i=byn.get(p['name'])
+            if i and p.get('contact') and not P[i].get('ct'): P[i]['ct']=[p['contact']]
     P[dr['3']]['n']='מרדכי שלמה ורות מובשוביץ'
     # מי מופיע באיזה מסמך: רק שם מלא וחד־משמעי
     pat={}
     for i,p in P.items():
         k=re.sub(r'\(.*?\)|,.*$| לבית .*$','',p['n']);k=re.sub(r'^(הרב ד״ר|פרופ׳|הרבנית|הרב|רבי|סרן|השופט) ','',k).replace(' הלוי','').strip()
-        if i.startswith('p') and len(k.split())>1: pat.setdefault(k,[]).append(i)
+        if i.startswith('p') and p['n']!=SPLIT and len(k.split())>1: pat.setdefault(k,[]).append(i)
     pat={k:v[0] for k,v in pat.items() if len(v)==1}
     RX=[(re.compile(r'(?<!\S)[בלמוה]?'+re.escape(k)+r'(?![א-ת])'),i) for k,i in pat.items() if i!=ye]+[(re.compile(a),dr[b]) for a,b in((r'רבי נח(?! מלכוב| בן)','6'),(r'רבי מרדכי שלמה','5'),(r'הרב יוסף אליהו','4'),(r'רבי בנימין(?! מסטר| הלוי מוב)','7'),(r'רבי אליהו','8'))]
     who=lambda t:list(dict.fromkeys(i for r,i in RX if r.search(plain(t))))

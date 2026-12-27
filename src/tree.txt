@@ -11,6 +11,13 @@
  יוכבד מובשוביץ@noach-sons
  חיה רעשא@books-old
   הרב נח חפץ@noach-sons
+   הרב שמשון חפץ@noach-sons
+   הרב נתן חפץ@noach-sons
+   הרב דוד חפץ@noach-sons
+   הרב אברהם חפץ@noach-sons
+   הרב יצחק חפץ@noach-sons
+   הרב יוסף חפץ@noach-sons
+   הרב מאיר חפץ@noach-sons
 רבי משה הלוי מובשוביץ@noach-sons
 # בני רבי מרדכי שלמה ממלסטובקה
 יוכבד אלינסון@berman-ellinson
@@ -46,7 +53,8 @@
 הרב ישראל מובשוביץ@daniel-israel
  מלכה קונין@daniel-israel
  אליהו קונין@daniel-israel
- נח ומרדכי שלמה@daniel-israel
+ נח, בן הרב ישראל@daniel-israel
+ מרדכי שלמה, בן הרב ישראל@daniel-israel
 הרב יוסף אליהו הלוי מובשוביץ@yosef-eliyahu
  משפחת גריצן@yosef-eliyahu
  לאה זלץ@ye-children
@@ -56,6 +64,8 @@
  חסיה עין@ye-children
   צבי עין@ye-children
   סרן יפתח עין@ye-children
+  תמר גוראל@ye-children
+  יוסי עין@ye-children
 רבקה קרול@karol
  הרב מרדכי שמואל קרול@karol
  הרב שלמה נח קרול@karol
@@ -137,6 +147,11 @@
   יצחק אילן@ilan
    דינה אילן@ilan
    השופט מנחם@ilan
+    יהודית אילן@ilan
+    חנה קלוגמן@ilan
+    אליאב אילן@ilan
+    חגית אילן@ilan
+    ישי אילן@ilan
  מיכל פלדמן@ilan
 בצלאל ולך@ilan
  אידה כהן@ilan
