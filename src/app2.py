@@ -43,6 +43,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
     def add(i,n,y='',**k): P[i]=dict(id=i,n=n,s=k.pop('s',None) or short(n),y=y,ys=k.pop('ys',None) if 'ys' in k else yrs(y),ch=[],**k);return i
     def link(a,b): P[a]['ch'].append(b);P[b]['p']=a
     # הצאצאים מתוך tree.txt; המספור pN זהה לגרסה הקודמת כדי שקישורים ישנים יעבדו
+    SPLIT='מרדכי שלמה, בן הרב ישראל' # פוצל מ-p47 ומקבל p47b, כדי לא להזיז את שאר המספרים
     roots=[];grp=[];c=0;st=[]
     for ln in (S/'tree.txt').read_text().split('\n'):
         if not ln.strip(): continue
@@ -51,7 +52,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         dep=len(ln)-len(ln.lstrip());k,sl=ln.strip().split('@')
         p=next((p for p in FD[sl]['people'] if p['name'].startswith(k)),None)
         if not p: print('חסר באילן',ln);continue
-        c+=1;i=add(f'p{c}',p['name'],p.get('years') or '',h='<p>'+e(clean(p.get('bio')))+'</p>'+lv(p.get('level')),src=srcs(p.get('sources')),im=PORT.get(k))
+        c+=k!=SPLIT;i=add(f'p{c}b' if k==SPLIT else f'p{c}',p['name'],p.get('years') or '',h='<p>'+e(clean(p.get('bio')))+'</p>'+lv(p.get('level')),src=srcs(p.get('sources')),im=PORT.get(k))
         if p.get('spouse') and not p.get('living'): P[i]['sp']=clean(p['spouse'])
         while st and st[-1][0]>=dep: st.pop()
         if st: link(st[-1][1],i)
@@ -94,7 +95,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
     pat={}
     for i,p in P.items():
         k=re.sub(r'\(.*?\)|,.*$| לבית .*$','',p['n']);k=re.sub(r'^(הרב ד״ר|פרופ׳|הרבנית|הרב|רבי|סרן|השופט) ','',k).replace(' הלוי','').strip()
-        if i.startswith('p') and len(k.split())>1: pat.setdefault(k,[]).append(i)
+        if i.startswith('p') and p['n']!=SPLIT and len(k.split())>1: pat.setdefault(k,[]).append(i)
     pat={k:v[0] for k,v in pat.items() if len(v)==1}
     RX=[(re.compile(r'(?<!\S)[בלמוה]?'+re.escape(k)+r'(?![א-ת])'),i) for k,i in pat.items() if i!=ye]+[(re.compile(a),dr[b]) for a,b in((r'רבי נח(?! מלכוב| בן)','6'),(r'רבי מרדכי שלמה','5'),(r'הרב יוסף אליהו','4'),(r'רבי בנימין(?! מסטר| הלוי מוב)','7'),(r'רבי אליהו','8'))]
     who=lambda t:list(dict.fromkeys(i for r,i in RX if r.search(plain(t))))
