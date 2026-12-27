@@ -29,7 +29,7 @@ for sl,d in FD.items():
         if not p.exists() or p.name in EXC: continue
         o=D/'media'/(p.stem+'.webp');t=D/'media'/(p.stem+'-t.webp')
         if not o.exists():
-            im=Image.open(p).convert('RGB');a=im.copy();a.thumbnail((1500,1900));a.save(o,quality=84);im.thumbnail((420,520));im.save(t,quality=78)
+            im=Image.open(p).convert('RGB');a=im.copy();a.thumbnail(tuple(x.get('px',(1500,1900))));a.save(o,quality=84);im.thumbnail((420,520));im.save(t,quality=78)
         w,h=Image.open(t).size
         DOCS.append(dict(id=p.stem,slug=sl,t=x.get('title',''),c=x.get('caption',''),d=x.get('date',''),k=x.get('kind','מקום'),r=x.get('rights',''),u=(re.findall(r'https?://\S+',x.get('source','')) or [''])[0],l=x.get('level',''),w=w,h=h))
 OR=['תעודה','ספר','עיתון','מצבה','אדם','מקום'];DOCS.sort(key=lambda x:OR.index(x['k']) if x['k'] in OR else 9)
