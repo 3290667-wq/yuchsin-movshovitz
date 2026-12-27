@@ -86,6 +86,8 @@ def build(G,STRIPS,LIFNEI,HASAR):
         elif a=='5': [link(x,q) for q in roots[2]]
         elif a=='4': P[x]['ch'].insert(0,y);P[y]['p']=x
         else: link(x,y)
+    P[dr['8']]['s']='רבי אליהו גבריאלוב';P[dr['7']]['s']='רבי בנימין מנשויז'
+    import family;family.add_family(P,add,link,dr,idx)
     ME=[dr[str(k)] for k in range(9,0,-1)]
     P[dr['3']]['n']='מרדכי שלמה ורות מובשוביץ'
     # מי מופיע באיזה מסמך: רק שם מלא וחד־משמעי
@@ -165,7 +167,9 @@ def build(G,STRIPS,LIFNEI,HASAR):
             if (sl,j) in done: continue
             print('מקום בלי נקודה במפה, נכנס למחקר:',sl,p['name'])
             res=res.replace(f'<h3 id="n-{sl}">{e(TOPIC[sl])}</h3>',f'<h3 id="n-{sl}">{e(TOPIC[sl])}</h3>'+det(p['name'],f'<p>{e(p["text"])}</p>{src([p.get("source","")])}'),1)
-    data=dict(P=P,D=dd,T=tl,L=pl,root=dr['7'],me=ME,groups=[['השושלת',[dr['9']]]]+[[grp[k],roots[k]] for k in range(3,len(roots))],ilan=dr['ilan'])
+    sec=family.contacts(P)
+    if sec: (D/'secret.js').write_text(sec)
+    data=dict(P=P,D=dd,T=tl,L=pl,root=dr['9'],me=ME,groups=[['השושלת',[dr['9']]]]+[[grp[k],roots[k]] for k in range(3,len(roots))],ilan=dr['ilan'])
     J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
     (D/'data.js').write_text('DATA='+J(data));(D/'search.js').write_text('SRCH='+J(SR));(D/'map.js').write_text('MAP='+(S/'worldmap.json').read_text())
     for f in('app.css','app.js'): (D/f).write_text((U/f).read_text())
@@ -187,7 +191,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
 <div class="mid" data-for="arkhion">{seg("gal",[("g","גלריה"),("i","אינדקס")])}</div><div class="mid" data-for="zman">{seg("tl",[("s","סיפורים"),("a","כל התאריכים")])}</div><div class="mid" data-for="mekomot">{seg("map",[("b","רוסיה הלבנה"),("i","ארץ ישראל"),("w","הכול")])}</div><div class="mid" data-for="sipur">{seg("read",[("sipur","הסיפור"),("ktavim","הכתבים"),("mekhkar","המחקר")])}</div>
 <button class="pill" id="so">{ic("search")}<span>חיפוש</span><kbd>/</kbd></button></header>
 <nav class="pill tabs" aria-label="ראשי">{"".join(f'<a href="#{a}">{b}</a>' for a,b in tabs)}</nav>
-<div class="tools"><div data-for="ilan">{sel("fd","layers","כמה דורות להציג",[(9,"כל הדורות"),(3,"3 דורות"),(4,"4 דורות"),(5,"5 דורות")])}{sel("fv","fan","צורת האילן",[("f","מניפה"),("l","רשימה")])}{zoom}</div><div data-for="arkhion">{sel("gk","filter","סוג הפריטים",[("",f"הכול, {len(DOCS)}")]+[(k,f"{KP[k]}, {sum(x['k']==k for x in DOCS)}") for k in site2.OR if any(x["k"]==k for x in DOCS)])}{zoom}</div><div data-for="zman">{zoom}</div><div data-for="mekomot">{zoom}</div><div data-for="sipur"><button class="pill" id="pr">{ic("print")}<span>הורדה</span></button></div></div>
+<div class="tools"><div data-for="ilan">{sel("fd","layers","כמה דורות להציג",[(99,"כל הדורות"),(5,"5 דורות"),(6,"6 דורות"),(7,"7 דורות")])}{sel("fv","fan","צורת האילן",[("f","מניפה"),("l","רשימה")])}{zoom}</div><div data-for="arkhion">{sel("gk","filter","סוג הפריטים",[("",f"הכול, {len(DOCS)}")]+[(k,f"{KP[k]}, {sum(x['k']==k for x in DOCS)}") for k in site2.OR if any(x["k"]==k for x in DOCS)])}{zoom}</div><div data-for="zman">{zoom}</div><div data-for="mekomot">{zoom}</div><div data-for="sipur"><button class="pill" id="pr">{ic("print")}<span>הורדה</span></button></div></div>
 <div id="tip" hidden></div>
 <aside id="pan" aria-label="פרטים" tabindex="-1" hidden></aside>
 <dialog id="vw" tabindex="-1" aria-label="תצוגת מסמך"><div class="vt"><span id="vn"></span><span class="sp"></span><a class="rb" id="vo" rel="noopener" target="_blank" aria-label="פתיחת המקור">{ic("out")}</a><button class="rb" id="vi" aria-label="פרטים">{ic("info")}</button><button class="rb" id="vx" aria-label="סגירה">{ic("x")}</button></div><div class="vs"><img id="vm" alt="" draggable="false"></div><button class="rb nv pv" id="vp" aria-label="הקודם">{ic("prev")}</button><button class="rb nv nx" id="vq" aria-label="הבא">{ic("next")}</button><div class="vc"><b></b><span></span></div><div class="pill zm dk"><button data-z="-1" aria-label="הקטנה">{ic("minus")}</button><output>100%</output><button data-z="1" aria-label="הגדלה">{ic("plus")}</button></div><div id="vf"></div></dialog>

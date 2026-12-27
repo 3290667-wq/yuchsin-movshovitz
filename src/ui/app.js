@@ -22,24 +22,24 @@ function panzoom(el,{min,max,draw,tap}){
  const up=e=>{if(!pt.delete(e.pointerId))return;if(e.type=='pointerup'&&mv<=5&&!pt.size&&tap)tap(down,e)};addEventListener('pointerup',up);addEventListener('pointercancel',up);return o}
 
 /* אילן */
-const fan=$('#fan'),FG=sv('g',{},fan),node={};let fz,fit={k:1},span,FB,maxd=9;
+const fan=$('#fan'),FG=sv('g',{},fan),node={};let fz,fit={k:1},span,FB,maxd=98;
 const TONE={};{const c=['#d3c9b8','#c9bda9','#bfe0b9','#cfe7c4','#a9d3bd','#b8cde2','#dfbfc6','#cdc3de','#e6d3ab','#bcd6da','#d9cfc6'];P[DATA.me[4]].ch.forEach((i,n)=>TONE[i]=c[n%c.length])}
 const SH={};
 function drawFan(){
- span=208;const A0=(span/2+90)*Math.PI/180,A1=(90-span/2)*Math.PI/180,R=[78,226,384,560,748,948,1130,1290];FG.replaceChildren();for(const k in node)delete node[k];
- const wt={},w=(i,d)=>{const c=d>=maxd?[]:P[i].ch;return wt[i]=Math.max(c.reduce((s,x)=>s+w(x,d+1),0),d<2?7:d<3?3.6:d<4?2.1:1)};w(DATA.root,0);let mx=0;FB=[0,0,0,0];
+ span=208;const A0=(span/2+90)*Math.PI/180,A1=(90-span/2)*Math.PI/180,R=[72,136,204,350,506,680,866,1064,1244,1404,1540];FG.replaceChildren();for(const k in node)delete node[k];
+ const wt={},w=(i,d)=>{const c=d>=maxd?[]:P[i].ch;return wt[i]=Math.max(c.reduce((s,x)=>s+w(x,d+1),0),d<4?7:d<5?3.6:d<6?2.1:1)};w(DATA.root,0);let mx=0;FB=[0,0,0,0];
  const pol=(r,a)=>[r*Math.cos(a),-r*Math.sin(a)];
  (function rec(i,d,a0,a1,col){const p=P[i],g=sv('g',{class:'n','data-i':i},FG);col=TONE[i]||col;node[i]={g,d,a:(a0+a1)/2,r:d?(R[d-1]+R[d])/2:0};mx=Math.max(mx,R[d]);
-  if(!d){sv('circle',{r:R[0]-7,fill:'#fffffc'},g);sv('path',{d:`M${-R[0]+7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${R[0]-7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${-R[0]+7} 0Z`,fill:'#fffffc'},g);sv('text',{y:-3,style:'font-size:24px'},g).textContent='רבי בנימין';sv('text',{y:20,class:'y',style:'font-size:16px'},g).textContent='מנשויז'}
+  if(!d){sv('circle',{r:R[0]-7,fill:'#fffffc'},g);sv('path',{d:`M${-R[0]+7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${R[0]-7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${-R[0]+7} 0Z`,fill:'#fffffc'},g);sv('text',{y:-3,style:'font-size:22px'},g).textContent='רבי בנימין';sv('text',{y:18,class:'y',style:'font-size:14px'},g).textContent='אבי רבי אליהו'}
   else{const r0=R[d-1],r1=R[d],q=[pol(r0,a0),pol(r1,a0),pol(r1,a1),pol(r0,a1)].map(x=>x.map(v=>v.toFixed(1)).join(' ')),big=a0-a1>Math.PI?1:0;
    for(const [r,a] of [[r1,a0],[r1,a1],[r1,(a0+a1)/2]]){const z=pol(r,a);FB=[Math.min(FB[0],z[0]),Math.min(FB[1],z[1]),Math.max(FB[2],z[0]),Math.max(FB[3],z[1])]}
-   sv('path',{d:`M${q[0]}L${q[1]}A${r1} ${r1} 0 ${big} 1 ${q[2]}L${q[3]}A${r0} ${r0} 0 ${big} 0 ${q[0]}Z`,fill:col,style:d>4?`fill-opacity:${1-(d-4)*.12}`:''},g);
-   const m=(a0+a1)/2,rm=(r0+r1)/2,[x,y]=pol(rm,m),arc=(a0-a1)*rm,dp=r1-r0-16;let rot=-m*180/Math.PI;if(Math.cos(m)<0)rot+=180;
-   const cap=[0,25,22,20,17,15.500,15][d]||14,ws=p.s.split(' ');let ln=[p.s];const len=l=>Math.max(...l.map(t=>t.length));let f=Math.min(cap,dp/(len(ln)*.47),arc*.72);
-   if(ws.length>1&&f<cap*.93&&arc>cap*2.1){let b=null;for(let j=1;j<ws.length;j++){const c=[ws.slice(0,j).join(' '),ws.slice(j).join(' ')];if(!b||len(c)<len(b))b=c}const f2=Math.min(cap,dp/(len(b)*.47),arc*.38);if(f2>f){ln=b;f=f2}}
-   const ys=p.ys&&arc>f*(ln.length+1)*1.12,n=ln.length+(ys?.8:0),t=sv('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`},g);let yy=-(n-1)*f*.54+f*.32;
+   sv('path',{d:`M${q[0]}L${q[1]}A${r1} ${r1} 0 ${big} 1 ${q[2]}L${q[3]}A${r0} ${r0} 0 ${big} 0 ${q[0]}Z`,fill:col,style:d>6?`fill-opacity:${1-(d-6)*.12}`:''},g);
+   const m=(a0+a1)/2,rm=(r0+r1)/2,[x,y]=pol(rm,m),arc=(a0-a1)*rm,dp=r1-r0-16;let rot=-m*180/Math.PI;if(Math.cos(m)<0)rot+=180;const ring=d<3;if(ring)rot=90-m*180/Math.PI;
+   const cap=[0,21,23,25,22,20,17,15.500,15][d]||14,ws=p.s.split(' ');let ln=[p.s];const len=l=>Math.max(...l.map(t=>t.length));let f=ring?cap:Math.min(cap,dp/(len(ln)*.47),arc*.72);
+   if(!ring&&ws.length>1&&f<cap*.93&&arc>cap*2.1){let b=null;for(let j=1;j<ws.length;j++){const c=[ws.slice(0,j).join(' '),ws.slice(j).join(' ')];if(!b||len(c)<len(b))b=c}const f2=Math.min(cap,dp/(len(b)*.47),arc*.38);if(f2>f){ln=b;f=f2}}
+   const ys=p.ys&&!ring&&arc>f*(ln.length+1)*1.12,n=ln.length+(ys?.8:0),t=sv('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`},g);let yy=-(n-1)*f*.54+f*.32;
    ln.forEach(s=>{sv('text',{y:yy.toFixed(1),style:`font-size:${f.toFixed(1)}px`},t).textContent=s;yy+=f*1.08});if(ys)sv('text',{y:(yy-f*.12).toFixed(1),class:'y',style:`font-size:${(f*.72).toFixed(1)}px`},t).textContent=p.ys}
-  if(d<maxd){let a=a0;const s=p.ch.reduce((s,x)=>s+wt[x],0);p.ch.forEach((c,n)=>{const b=a-(a0-a1)*wt[c]/s;rec(c,d+1,a,b,d?col:['#e9e5da','#e4dfd2','#dcd6c7','#e9e5da'][n%4]);a=b})}
+  if(d<maxd){let a=a0;const s=p.ch.reduce((s,x)=>s+wt[x],0);p.ch.forEach((c,n)=>{const b=a-(a0-a1)*wt[c]/s;rec(c,d+1,a,b,d==2?['#e9e5da','#e4dfd2','#dcd6c7','#e9e5da'][n%4]:d<2?['#f0ede3','#ebe7dc'][d]:col);a=b})}
  })(DATA.root,0,A0,A1,'#e4e0d5');
  if(span>180){FB[1]=-mx;FB[0]=-mx;FB[2]=mx}
 }
@@ -50,7 +50,7 @@ function path(i){const o=[];while(i){o.unshift(i);i=P[i].p}return o}
 function mark(i){$$('.pa,.se',fan).forEach(g=>g.classList.remove('pa','se'));fan.classList.toggle('dim',!!(i&&node[i]));if(i&&node[i]){path(i).forEach(x=>node[x]&&node[x].g.classList.add('pa'));node[i].g.classList.add('se');FG.append(node[i].g)}}
 const tip=$('#tip');fan.addEventListener('pointermove',e=>{const g=e.pointerType=='mouse'&&!e.buttons&&e.target.closest('.n');tip.hidden=!g;if(g){tip.textContent=P[g.dataset.i].n;tip.style.left=Math.max(110,Math.min(innerWidth-110,e.clientX))+'px';tip.style.top=e.clientY+'px'}});fan.addEventListener('pointerleave',()=>tip.hidden=true);
 const list=$('#list');function drawList(){if(list.firstChild)return;const rec=(i,d)=>{list.append(h('button',{class:'row',style:'--d:'+Math.min(d,mob()?5:9),on:()=>go(i)},av(i),h('span',{},h('b',{},P[i].n),h('small',{},P[i].y))));P[i].ch.forEach(c=>rec(c,d+1))};DATA.groups.forEach(([t,r])=>{list.append(h('h2',{},t));r.forEach(i=>rec(i,0))});list.append(h('h2',{},'הורי סבתא רות'));rec(DATA.ilan,0)}
-$('#fd').onchange=e=>{maxd=+e.target.value;drawFan();fitFan(500)};$('#fv').onchange=e=>{const l=e.target.value=='l';if(l)drawList();list.hidden=!l;fan.toggleAttribute('hidden',l);document.body.classList.toggle('lst',l)};
+$('#fd').onchange=e=>{maxd=+e.target.value-1;drawFan();fitFan(500)};$('#fv').onchange=e=>{const l=e.target.value=='l';if(l)drawList();list.hidden=!l;fan.toggleAttribute('hidden',l);document.body.classList.toggle('lst',l)};
 
 /* חלונית */
 const pan=$('#pan');let cur=null;const shut=()=>{history.replaceState(null,'','#'+(tab=='sipur'?rd:tab));pan.hidden=true;mark();cur=null;$$('.on',pins).forEach(b=>b.classList.remove('on'))};
@@ -59,10 +59,21 @@ const thumbs=(ds)=>h('div',{class:'ths'},...ds.map(n=>h('button',{'aria-label':D
 function person(i){const p=P[i],b=h('div'),w=path(i),tb=h('div',{class:'tb'});
  const story=()=>[h('div',{html:p.h}),...(p.docs&&p.docs.length?[h('h3',{},'מהארכיון',h('small',{},p.docs.length==1?'פריט אחד':p.docs.length+' פריטים')),thumbs(p.docs)]:[]),...(p.ev?[h('h3',{},'בציר הזמן'),h('ul',{class:'ev'},...p.ev.map(n=>h('li',{},h('button',{on:()=>go('e'+n)},h('span',{},T[n].y),T[n].h))))]:[])];
  const fam=()=>{const o=[],sib=p.p?P[p.p].ch.filter(x=>x!=i):[],s=(t,l)=>{if(l.length)o.push(h('p',{class:'lb'},t),...l.map(x=>row(x)))};if(p.p)s('הדור הקודם',[p.p]);if(p.sp)o.push(h('p',{class:'lb'},'נישואין'),h('p',{},p.sp));s('אחים, אחיות ובני זוגם',sib);s('הדור הבא, כולל בני זוג',p.ch);if(i==DATA.me[6])s('הורי רות',[DATA.ilan]);return o.length?o:[h('p',{},'אין כאן עוד בני משפחה רשומים.')]};
- const so=()=>p.src.length?[h('ul',{class:'sl'},...p.src.map(([t,u])=>h('li',{},h('a',{href:u,rel:'noopener',target:'_blank'},t))))]:[h('p',{},'המקורות של הדור הזה מפורטים בתוך הסיפור ובדף המחקר.'),h('a',{class:'more',href:'#mekorot'},'לרשימת המקורות')];
+ const so=()=>p.src.length?[h('ul',{class:'sl'},...p.src.map(([t,u])=>h('li',{},h('a',{href:u,rel:'noopener',target:'_blank'},t))))]:i[0]=='f'?[h('p',{},'נמסר מעמיחי, דצמבר 2026.')]:[h('p',{},'המקורות של הדור הזה מפורטים בתוך הסיפור ובדף המחקר.'),h('a',{class:'more',href:'#mekorot'},'לרשימת המקורות')];
  [['הסיפור',story],['משפחה',fam],['מקורות',so]].forEach(([t,f],n)=>tb.append(h('button',{class:n?'':'on',on:e=>{$$('button',tb).forEach(x=>x.classList.toggle('on',x==e.currentTarget));b.replaceChildren(...f())}},t)));b.append(...story());
  const way=h('div',{class:'way'});w.forEach((x,n)=>{if(n)way.append(h('span',{'aria-hidden':'true'},'‹'));way.append(x==i?P[x].s:h('button',{on:()=>go(x)},P[x].s))});
- panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',tb,b)}
+ panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',contact(i),tb,b)}
+
+/* פרטי קשר: הציבוריים גלויים, הפרטיים מוצפנים ונפתחים בקוד המשפחה */
+let CT=null;const KK='yuchsin-code';
+async function unlock(code){if(!window.SECRET)await script('secret.js');const S=window.SECRET,u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']),
+ q=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(S.s),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);CT=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(S.i)},q,u(S.c))))}
+const ctRow=([t,tel,mail,url])=>{const n=(tel||'').replace(/\D/g,''),wa=/^05/.test(n);return h('div',{class:'cx'},h('b',{},t),h('span',{},tel?h('a',{href:'tel:'+tel.replace(/[^\d+*]/g,''),dir:'ltr'},tel):'',wa?h('a',{href:'https://wa.me/972'+n.slice(1),rel:'noopener',target:'_blank'},'וואטסאפ'):'',mail?h('a',{href:'mailto:'+mail,dir:'ltr'},mail):'',url?h('a',{href:url,rel:'noopener',target:'_blank'},'לאתר'):''))};
+function contact(i){const p=P[i];if(!p.ct&&!p.lk)return '';const box=h('div',{class:'ctb'},h('h3',{},'יצירת קשר'),...(p.ct||[]).map(ctRow));if(!p.lk)return box;
+ const sl=h('div');box.append(sl);const show=()=>sl.replaceChildren(...(CT[i]||[]).map(ctRow));if(CT){show();return box}
+ const inp=h('input',{type:'text',placeholder:'קוד המשפחה','aria-label':'קוד המשפחה',autocomplete:'off',autocapitalize:'none',spellcheck:'false',dir:'ltr'}),er=h('p',{role:'status'}),f=h('form',{},inp,h('button',{class:'dkb'},'פתיחה'));
+ f.onsubmit=async ev=>{ev.preventDefault();er.textContent='פותח';const c=inp.value.trim().toLowerCase();try{await unlock(c);try{localStorage.setItem(KK,c)}catch{}show()}catch{er.textContent='הקוד לא נכון. אפשר לבקש אותו מעמיחי.'}};
+ sl.append(h('p',{},'הטלפון הפרטי נפתח בקוד המשפחה.'),f,er);let sv0;try{sv0=localStorage.getItem(KK)}catch{}if(sv0)unlock(sv0).then(show,()=>{});return box}
 
 /* ארכיון */
 const gal=$('#gal');let gm='g',gc=0;

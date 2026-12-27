@@ -100,3 +100,7 @@ header{inset-block-start:calc(12px + env(safe-area-inset-top))}.wm{font-size:19p
 .tw table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.45}
 .tw th,.tw td{padding:8px 10px;text-align:right;vertical-align:top;border-bottom:1px solid rgba(0,0,0,.08)}
 .tw th{font-weight:600;white-space:nowrap}.tw tr:last-child td{border-bottom:0}
+
+.ctb{margin:14px 0 18px;padding:14px 16px;border:1px solid rgba(0,0,0,.12);border-radius:16px}.ctb h3{margin:0 0 6px}.ctb p{margin:4px 0;font-size:15px}
+.cx{padding:6px 0}.cx b{display:block;font-size:15px;font-weight:600}.cx span{display:flex;flex-wrap:wrap;gap:0 18px}.cx a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.ctb form{display:flex;gap:8px;margin-top:8px}.ctb input{flex:1;min-width:0;height:44px;padding:0 14px;font:inherit;font-size:16px;border:1px solid rgba(0,0,0,.3);border-radius:22px;background:#fff}.ctb .dkb{width:auto;margin:0;padding-inline:20px;flex:none}
