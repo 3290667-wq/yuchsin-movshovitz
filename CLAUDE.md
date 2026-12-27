@@ -17,3 +17,4 @@
 - מפת נשויז היום: research/maps/nesvizh-today (mk.py + items.py בונים, shot.js מצלם). באתר: מסמך nesvizh-map-today, כפתור בטאב «מקומות» ותצוגה בכרטיס נשויז (שדה m במקום). px במסמך = גודל תצוגה מוגדל.
 - src/spouses.py: שדה «נישואין» לכל אדם (שם האישה/הבעל, שם נעורים, מקור). גובר על spouse בממצאים. שם שלא נמצא: כותבים מה ידוע, לא מנחשים. תמונת כרטיס של עמיחי ואלישבע: dist/media/amichai-elisheva-t.webp.
 - תמונות משוחזרות (naturalization-22, 23, מעמיחי 27.12): תמיד מסומנות «שחזור», והמקור מ־1937 נשאר לצידן.
+- שושלות מקבילות וקשרי נישואין: research/findings/parallel-dynasties.json, מוצג בסוף «המחקר» (#n-parallel-dynasties). נושא חדש ב-TOPIC (src/pages.py) מוסיפים בסוף, כדי לא להזיז קישורי #r.
