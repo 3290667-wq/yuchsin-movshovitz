@@ -6,6 +6,7 @@
 רבי ישראל יעקב@books-old
 רבי בנימין הלוי מובשוביץ@books-old
 רבי אליעזר הלוי מובשוביץ@books-old
+ אברהם שמואל מובשוביץ@naturalization
  יוכבד מובשוביץ@noach-sons
  חיה רעשא@books-old
   הרב נח חפץ@noach-sons
@@ -14,6 +15,7 @@
 יוכבד אלינסון@berman-ellinson
  יהודה אלינסון@berman-ellinson
  משה אלינסון@berman-ellinson
+ בנימין אלינסון@naturalization
 הרב בנימין מובשוביץ@binyamin-yerucham
  הרב חיים הלוי מובשוביץ@binyamin-yerucham
   הרב שמואל הלוי@binyamin-yerucham
