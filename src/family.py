@@ -1,6 +1,6 @@
 # הדורות של היום: דודים, אחים ובני דודים. לפי עמיחי, 27.12.2026.
-# טלפונים ופרטי קשר פרטיים לא נשמרים כאן: ~/.secrets/yuchsin-contacts.json, ובאתר הם מוצפנים (secret.js). פרטי קשר ציבוריים: PUB.
-import json,os,pathlib,base64
+# טלפונים ופרטי קשר פרטיים לא נשמרים כאן: ~/.secrets/yuchsin-contacts.json, ובאתר הם גלויים דרך tel.js, שלא נכנס לגיט. פרטי קשר ציבוריים: PUB.
+import json,pathlib
 from site2 import e
 SECRET=pathlib.Path.home()/'.secrets/yuchsin-contacts.json'
 A='לפי עמיחי'
@@ -36,13 +36,7 @@ def add_family(P,add,link,dr,idx):
     P[dr['2']]['ch'].sort(key=lambda x:['f-bracha',dr['1'],'f-malka','f-shira','f-eliyahu'].index(x))
 def contacts(P):
     for i,c in PUB.items(): P[i].setdefault('ct',[]).extend(c)
-    if not SECRET.exists(): print('אין קובץ אנשי קשר; secret.js לא עודכן');return None
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-    from cryptography.hazmat.primitives import hashes
-    d=json.loads(SECRET.read_text());code=d['code'];q={k:v for k,v in d['people'].items() if k in P}
+    if not SECRET.exists(): print('אין קובץ אנשי קשר; tel.js לא עודכן');return None
+    q={k:v for k,v in json.loads(SECRET.read_text())['people'].items() if k in P}
     for k in q: P[k]['lk']=1
-    salt,iv=os.urandom(16),os.urandom(12)
-    key=PBKDF2HMAC(hashes.SHA256(),32,salt,600000).derive(code.encode())
-    ct=AESGCM(key).encrypt(iv,json.dumps(q,ensure_ascii=False).encode(),None);b=lambda x:base64.b64encode(x).decode()
-    return 'SECRET='+json.dumps(dict(s=b(salt),i=b(iv),c=b(ct)))
+    return 'TEL='+json.dumps(q,ensure_ascii=False)

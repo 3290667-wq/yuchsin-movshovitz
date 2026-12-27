@@ -66,13 +66,9 @@ function person(i){const p=P[i],b=h('div'),w=path(i),tb=h('div',{class:'tb'});
  const way=h('div',{class:'way'});w.forEach((x,n)=>{if(n)way.append(h('span',{'aria-hidden':'true'},'‹'));way.append(x==i?P[x].s:h('button',{on:()=>go(x)},P[x].s))});
  panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',...wed(),p.q?h('div',{class:'qb'},h('i',{class:'sw'}),h('div',{},h('b',{},'עדיין במחקר, לא הוכח'),h('p',{},p.q))):'',contact(i),tb,b)}
 
-/* פרטי קשר: הציבוריים גלויים, הפרטיים מוצפנים ונפתחים בקוד המשפחה */
-let CT=null;const KK='yuchsin-code';
-async function unlock(code){if(!window.SECRET)await script('secret.js');const S=window.SECRET,u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']),
- q=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(S.s),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);CT=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(S.i)},q,u(S.c))))}
+/* פרטי קשר: גלויים לכולם, בלי קוד (עמיחי, 27.12.2026). הטלפונים הפרטיים ב-tel.js, שלא נכנס לגיט */
 const ctRow=([t,tel,mail,url])=>{const n=(tel||'').replace(/\D/g,''),wa=/^05/.test(n);return h('div',{class:'cx'},h('b',{},t),h('span',{},tel?h('a',{href:'tel:'+tel.replace(/[^\d+*]/g,''),dir:'ltr'},tel):'',wa?h('a',{href:'https://wa.me/972'+n.slice(1),rel:'noopener',target:'_blank'},'וואטסאפ'):'',mail?h('a',{href:'mailto:'+mail,dir:'ltr'},mail):'',url?h('a',{href:url,rel:'noopener',target:'_blank'},'לאתר'):''))};
-function contact(i){const p=P[i];if(!p.ct&&!p.lk)return '';const box=h('div',{class:'ctb'},h('h3',{},'יצירת קשר'),...(p.ct||[]).map(ctRow));if(!p.lk)return box;
- const sl=h('div');box.append(sl);const show=()=>sl.replaceChildren(...(CT[i]||[]).map(ctRow));if(CT){show();return box}
+function contact(i){const p=P[i];if(!p.ct&&!p.lk)return '';const box=h('div',{class:'ctb'},h('h3',{},'יצירת קשר'),...(p.ct||[]).map(ctRow));if(p.lk){const show=()=>box.append(...((window.TEL||{})[i]||[]).map(ctRow));window.TEL?show():script('tel.js').then(show)}return box}
  const inp=h('input',{type:'text',placeholder:'קוד המשפחה','aria-label':'קוד המשפחה',autocomplete:'off',autocapitalize:'none',spellcheck:'false',dir:'ltr'}),er=h('p',{role:'status'}),f=h('form',{},inp,h('button',{class:'dkb'},'פתיחה'));
  f.onsubmit=async ev=>{ev.preventDefault();er.textContent='פותח';const c=inp.value.trim().toLowerCase();try{await unlock(c);try{localStorage.setItem(KK,c)}catch{}show()}catch{er.textContent='הקוד לא נכון. אפשר לבקש אותו מעמיחי.'}};
  sl.append(h('p',{},'הטלפון הפרטי נפתח בקוד המשפחה.'),f,er);let sv0;try{sv0=localStorage.getItem(KK)}catch{}if(sv0)unlock(sv0).then(show,()=>{});return box}
