@@ -5,7 +5,9 @@ e=lambda s:html.escape(str(s or ''),quote=True)
 SK={'blocked'}
 FD={}
 for f in sorted((F/'findings').glob('*.json')):
-    try: FD[f.stem]=json.loads(f.read_text())
+    try:
+        q=json.loads(f.read_text())
+        if q.get('site') is not False: FD[f.stem]=q # site:false = חומר גולמי שכבר שולב בקבצים אחרים
     except Exception as x: print('קובץ לא תקין',f,x)
 EXC=set(json.loads((F/'exclude.json').read_text())) if (F/'exclude.json').exists() else set()
 def host(u): return re.sub(r'^https?://(www\.)?','',u).split('/')[0]
