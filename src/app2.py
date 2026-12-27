@@ -184,6 +184,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
             if (sl,j) in done: continue
             print('מקום בלי נקודה במפה, נכנס למחקר:',sl,p['name'])
             res=res.replace(f'<h3 id="n-{sl}">{e(TOPIC[sl])}</h3>',f'<h3 id="n-{sl}">{e(TOPIC[sl])}</h3>'+det(p['name'],f'<p>{e(p["text"])}</p>{src([p.get("source","")])}'),1)
+    import spouses;spouses.add_spouses(P,SR)
     sec=family.contacts(P)
     if sec: (D/'secret.js').write_text(sec)
     data=dict(P=P,D=dd,T=tl,L=pl,root=dr['9'],me=ME,groups=[['השושלת',[dr['9']]]]+[[grp[k],roots[k]] for k in range(3,len(roots))],ilan=dr['ilan'])

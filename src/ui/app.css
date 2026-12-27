@@ -105,3 +105,5 @@ header{inset-block-start:calc(12px + env(safe-area-inset-top))}.wm{font-size:19p
 .ctb{margin:14px 0 18px;padding:14px 16px;border:1px solid rgba(0,0,0,.12);border-radius:16px}.ctb h3{margin:0 0 6px}.ctb p{margin:4px 0;font-size:15px}
 .cx{padding:6px 0}.cx b{display:block;font-size:15px;font-weight:600}.cx span{display:flex;flex-wrap:wrap;gap:0 18px}.cx a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .ctb form{display:flex;gap:8px;margin-top:8px}.ctb input{flex:1;min-width:0;height:44px;padding:0 14px;font:inherit;font-size:16px;border:1px solid rgba(0,0,0,.3);border-radius:22px;background:#fff}.ctb .dkb{width:auto;margin:0;padding-inline:20px;flex:none}
+
+.wed{margin:0 0 20px;padding-inline-start:14px;border-inline-start:2px solid var(--mut)}.wed b{font-size:14px;color:var(--mut);font-weight:500}.wed p{margin:2px 0 0;line-height:1.5}.wed small{color:var(--mut);font-size:13px}
