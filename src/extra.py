@@ -1,5 +1,5 @@
 STRIPS={'רבי בנימין הלוי':['ateret-yisrael-11','ateret-yisrael-10','hochman-song-7','hochman-song-5','hochman-song-6','hochman-song-1','noach-sons-1'],
-'רבי נח הלוי מובשוביץ':['ateret-yisrael-15','shem-hagdolim-3-noach-page','ateret-yisrael-13','ateret-yisrael-17','archives-2','books-old-3','malastovka-1','malastovka-2','malastovka-9','malastovka-5','books-old-1','noach-sons-3'],
+'רבי נח הלוי מובשוביץ':['ateret-yisrael-15','shem-hagdolim-3-noach-entry','shem-hagdolim-3-noach-page','ateret-yisrael-13','ateret-yisrael-17','archives-2','books-old-3','malastovka-1','malastovka-2','malastovka-9','malastovka-5','books-old-1','noach-sons-3'],
 'רבי מרדכי שלמה הלוי מובשוביץ':['ateret-yisrael-16','naturalization-3','naturalization-6','naturalization-4','naturalization-8','naturalization-9','naturalization-10','naturalization-12','naturalization-13','naturalization-14','naturalization-15','karol-1','binyamin-yerucham-1','edelstein-3','karol-3','karol-4','edelstein-1'],
 'הרב יוסף אליהו מובשוביץ':['naturalization-1','naturalization-5','naturalization-2','ateret-yisrael-14', 'yosef-eliyahu-20','yosef-eliyahu-21','yosef-eliyahu-1','yosef-eliyahu-2','yosef-eliyahu-6','ye-children-3','ye-children-1','ye-children-7'],
 'רבי אליהו הלוי':['nesvizh-2'],
