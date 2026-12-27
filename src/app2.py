@@ -52,7 +52,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         dep=len(ln)-len(ln.lstrip());k,sl=ln.strip().split('@')
         p=next((p for p in FD[sl]['people'] if p['name'].startswith(k)),None)
         if not p: print('חסר באילן',ln);continue
-        c+=k!=SPLIT;i=add(f'p{c}b' if k==SPLIT else f'p{c}',p['name'],p.get('years') or '',h='<p>'+e(clean(p.get('bio')))+'</p>'+lv(p.get('level')),src=srcs(p.get('sources')),im=PORT.get(k))
+        c+=k!=SPLIT and not p.get('id');i=add(p.get('id') or (f'p{c}b' if k==SPLIT else f'p{c}'),p['name'],p.get('years') or '',h='<p>'+e(clean(p.get('bio')))+'</p>'+lv(p.get('level')),src=srcs(p.get('sources')),im=PORT.get(k))
         if p.get('spouse') and not p.get('living'): P[i]['sp']=clean(p['spouse'])
         while st and st[-1][0]>=dep: st.pop()
         if st: link(st[-1][1],i)
@@ -90,6 +90,21 @@ def build(G,STRIPS,LIFNEI,HASAR):
     P[dr['8']]['s']='רבי אליהו גבריאלוב';P[dr['7']]['s']='רבי בנימין מנשויז'
     import family;family.add_family(P,add,link,dr,idx)
     ME=[dr[str(k)] for k in range(9,0,-1)]
+    # תמונת כרטיס (portrait במסמך) ופרטי קשר ציבוריים (contact באדם) מתוך הממצאים
+    byn={}
+    for i,p in P.items(): byn.setdefault(p['n'],i)
+    for d in FD.values():
+        for x in d.get('docs',[]):
+            i=byn.get(x.get('portrait'));k=pathlib.Path(x['file']).stem
+            if i and k in IX and not P[i].get('im'):
+                P[i]['im']=k
+                if x.get('face'): # חיתוך לפנים: מרכז ורוחב כחלק מרוחב התמונה
+                    from PIL import Image
+                    im=Image.open(S.parent/'research'/x['file']).convert('RGB');fx,fy,fs=x['face'];z=min(im.height,fs*im.width);a=max(0,min(im.width-z,fx*im.width-z/2));b=max(0,min(im.height-z,fy*im.height-z/2))
+                    im.crop(tuple(map(int,(a,b,a+z,b+z)))).resize((240,240)).save(D/'media'/(k+'-a-t.webp'),quality=84);P[i]['im']=k+'-a'
+        for p in d.get('people',[]):
+            i=byn.get(p['name'])
+            if i and p.get('contact') and not P[i].get('ct'): P[i]['ct']=[p['contact']]
     P[dr['3']]['n']='מרדכי שלמה ורות מובשוביץ'
     # מי מופיע באיזה מסמך: רק שם מלא וחד־משמעי
     pat={}
