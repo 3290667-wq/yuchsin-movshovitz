@@ -123,7 +123,7 @@ let tab=null;const TABS=['ilan','saga','podcast','arkhion','zman','mekomot','sip
 async function open(t){if(t!=tab){tab=t;document.body.dataset.tab=t;TABS.forEach(x=>$('#v-'+x).hidden=x!=t);$$('.tabs a').forEach(a=>{const o=a.hash=='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$$('[data-for]').forEach(d=>d.hidden=d.dataset.for!=t);tip.hidden=true;
  if(t=='ilan'){if(!FG.firstChild){drawFan();fitFan(0)}}if(t=='arkhion'&&!gal.firstChild)drawGal();if(t=='zman'&&!tl.firstChild)drawTl();if(t=='sipur'&&!tick.firstChild)read('sipur');if(t=='arkhion')out(t,6/+getComputedStyle(gal).getPropertyValue('--c'))}
  if(t=='kesher')drawKesher();if(t=='mekomot')await drawMap()}
-async function route(){const x=decodeURIComponent(location.hash.slice(1))||'ilan';if(vw.open)vw.close();if(sd.open)sd.close();
+async function route(){let x=decodeURIComponent(location.hash.slice(1))||'ilan';if(x=='q-dudi')x='f-david';if(vw.open)vw.close();if(sd.open)sd.close();
  if(P[x]||x=='dor-4'){const i=P[x]?x:DATA.me[5];if(!tab)await open('ilan');person(i);mark(i);if(tab=='ilan'&&node[i])toNode(i);cur=i;return}
  pan.hidden=true;mark();$$('.on',pins).forEach(b=>b.classList.remove('on'));cur=null;
  if(x=='ktavim'||x=='mekhkar'||x=='sipur'){await open('sipur');seg('read',x);vsip.scrollTop=0;return}
