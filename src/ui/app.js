@@ -119,7 +119,7 @@ function seg(n,v){const s=$(`[data-seg=${n}]`);$$('button',s).forEach(b=>b.class
 $$('[data-seg] button').forEach(b=>b.onclick=()=>{const n=b.parentNode.dataset.seg,v=b.dataset.v;if(n=='read')return go(v);seg(n,v);if(n!='map')$('#v-'+tab).scrollTop=0});
 
 /* ניווט */
-let tab=null;const TABS=['ilan','saga','arkhion','zman','mekomot','sipur'];
+let tab=null;const TABS=['ilan','saga','podcast','arkhion','zman','mekomot','sipur'];
 async function open(t){if(t!=tab){tab=t;document.body.dataset.tab=t;TABS.forEach(x=>$('#v-'+x).hidden=x!=t);$$('.tabs a').forEach(a=>{const o=a.hash=='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$$('[data-for]').forEach(d=>d.hidden=d.dataset.for!=t);tip.hidden=true;
  if(t=='ilan'){if(!FG.firstChild){drawFan();fitFan(0)}}if(t=='arkhion'&&!gal.firstChild)drawGal();if(t=='zman'&&!tl.firstChild)drawTl();if(t=='sipur'&&!tick.firstChild)read('sipur');if(t=='arkhion')out(t,6/+getComputedStyle(gal).getPropertyValue('--c'))}
  if(t=='mekomot')await drawMap()}
@@ -128,6 +128,7 @@ async function route(){const x=decodeURIComponent(location.hash.slice(1))||'ilan
  pan.hidden=true;mark();$$('.on',pins).forEach(b=>b.classList.remove('on'));cur=null;
  if(x=='ktavim'||x=='mekhkar'||x=='sipur'){await open('sipur');seg('read',x);vsip.scrollTop=0;return}
  if(TABS.includes(x)){await open(x);return}
+ if(/^pod-[1-4]$/.test(x)){await open('podcast');shw(+x[4],true);document.getElementById(x).scrollIntoView();return}
  if(/^sg-\d+$/.test(x)){await open('saga');document.getElementById(x).scrollIntoView();return}
  if(x.startsWith('m-')){await open('mekomot');place(x.slice(2));return}
  if(/^e\d+$/.test(x)){await open('zman');if(tm!='s')seg('tl','s');const t=document.getElementById(x);t&&t.scrollIntoView({block:'center'});return}
@@ -144,4 +145,7 @@ async function find(){const v=norm(sq.value.trim());if(v.length<2)return idle();
 $('#so').onclick=()=>{sd.showModal();sq.focus();sq.select();load();sq.value?find():idle()};$('#sx').onclick=()=>sd.close();sq.oninput=find;sd.onclick=e=>{if(e.target==sd)sd.close()};
 addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&!vw.open){e.preventDefault();$('#so').click()}if(e.key=='Escape'&&!pan.hidden&&!vw.open&&!sd.open)shut()});
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;if(FG.firstChild){drawFan();mark(cur);if(tab=='ilan')fitFan(0)}});
+//PODCAST
 route();
+// נגן אחד בכל רגע, ונעצר כשסוגרים את הכרטיס או עוברים מסך
+document.addEventListener('play',e=>{const a=e.target;document.querySelectorAll('audio').forEach(x=>x!==a&&x.pause());if(a.id=='pa')return;const t=setInterval(()=>{if(a.paused)clearInterval(t);else if(!a.isConnected||!a.getClientRects().length)a.pause()},400)},true);

@@ -2,7 +2,7 @@
 בנייה: python3 src/build.py. פריסה: sudo cp -r dist/. /opt/yuchsin/ . כתובת: https://mazkira.de/mishpacha-4476e4729a/ (פרטי, לא נבדק לנטפרי). מקורות גולמיים: sources/.
 
 מבנה (נבנה מחדש 27.12.2026 לפי הרפרנס של עמיחי, x.com/TylerJBeauchamp/status/2135126507156906114): אפליקציה אחת במסך מלא, index.html.
-- חמישה מסכים: אילן (מניפה/רשימה), ארכיון, ציר הזמן, מקומות, הסיפור (וגם הכתבים והמחקר). חלונית לכל אדם ומקום, תצוגת מסמך כהה.
+- מסכים: פודקאסט (ראו למטה), אילן (מניפה/רשימה), ארכיון, ציר הזמן, מקומות, הסיפור (וגם הכתבים והמחקר). חלונית לכל אדם ומקום, תצוגת מסמך כהה.
 - src/build.py: הדורות (רשימה G), קורא ל-src/app2.py שבונה את index.html, data.js, search.js, map.js. src/ui/app.css, app.js: עיצוב והתנהגות. src/timeline.py, src/extra.py, src/tree.txt: תוכן. מ-src/pages.py נשארו בשימוש רק פונקציות עזר.
 - מקום חדש במפה: רשימת GEO ב-app2.py. רקע המפה: src/worldmap.py.
 - קישורים: #p12, #dor-6, #m-mal, #e3, מזהה מסמך, #t1, #r5. הדפים הישנים (anashim.html ועוד) מפנים לכאן.
@@ -18,3 +18,5 @@
 - src/spouses.py: שדה «נישואין» לכל אדם (שם האישה/הבעל, שם נעורים, מקור). גובר על spouse בממצאים. שם שלא נמצא: כותבים מה ידוע, לא מנחשים. תמונת כרטיס של עמיחי ואלישבע: dist/media/amichai-elisheva-t.webp.
 - תמונות משוחזרות (naturalization-22, 23, מעמיחי 27.12): תמיד מסומנות «שחזור», והמקור מ־1937 נשאר לצידן.
 - שושלות מקבילות וקשרי נישואין: research/findings/parallel-dynasties.json, מוצג בסוף «המחקר» (#n-parallel-dynasties). נושא חדש ב-TOPIC (src/pages.py) מוסיפים בסוף, כדי לא להזיז קישורי #r.
+- שיר מושר (28.12.2026): שדה audio בכתב ב-research/findings; נגן בראש הכתב (#t1) ובכרטיס רבי מרדכי הוכמן (#p2), song() ב-app2.py. קובץ לאתר: dist/media/tsiyon-tsiyon.mp3 (128k), מקור מלא: sources/audio. תמיד מסומן «ביצוע ממוחשב».
+- פודקאסט (28.12.2026): מסך #podcast, פרק #pod-1..4. src/podcast.py + podcast.json (זמני חלקים), ui/podcast.css, ui/podcast.js (נכנס ל-app.js במקום //PODCAST). השמע ב-dist/podcast, לא בגיט; נלקח בבנייה מ-../yuchsin-podcast/ep*/audio/v2. הוחלף פרק? לעדכן אורך ב-EP ואת podcast.json. קרדיטים CC BY חובה בתחתית המסך.
