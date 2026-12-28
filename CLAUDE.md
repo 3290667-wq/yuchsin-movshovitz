@@ -21,3 +21,5 @@
 - שיר מושר (28.12.2026): שדה audio בכתב ב-research/findings; נגן בראש הכתב (#t1) ובכרטיס רבי מרדכי הוכמן (#p2), song() ב-app2.py. קובץ לאתר: dist/media/tsiyon-tsiyon.mp3 (128k), מקור מלא: sources/audio. תמיד מסומן «ביצוע ממוחשב».
 - פודקאסט (28.12.2026): מסך #podcast, פרק #pod-1..4. src/podcast.py + podcast.json (זמני חלקים), ui/podcast.css, ui/podcast.js (נכנס ל-app.js במקום //PODCAST). השמע ב-dist/podcast, לא בגיט; נלקח בבנייה מ-../yuchsin-podcast/ep*/audio/v2. הוחלף פרק? לעדכן אורך ב-EP ואת podcast.json. קרדיטים CC BY חובה בתחתית המסך.
 - טפסים ואישור (28.12.2026): server/server.js (pm2 yuchsin, פורט 3078), מסך האישור server/ishur.html בכתובת /ishur/, מפתח ב-~/.secrets/yuchsin-admin.key. הנתונים ב-~/yuchsin-data, מחוץ לגיט. תוספת מאושרת מגיעה מ-api/tosafot לכרטיס האדם בלי בנייה. הטופס: src/ui/kesher.*. למי נשלח מייל: ~/yuchsin-data/mail-sent.tsv, לא לשלוח פעמיים.
+- ⛔ מיילים לבני משפחה עצורים (עמיחי, 28.12.2026: «תעצור את המיילים, בוא נראה מה יהיה»). לא לשלוח לאף קרוב, גם לא תזכורת, עד שעמיחי יבקש לחדש.
+- מייל או הודעה בשם עמיחי לקרוב רחוק מבן דוד: לפתוח בהזדהות קצרה לפי דרגת הקרבה (זיכרון: feedback-family-mail-kinship-intro).
