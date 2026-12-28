@@ -145,6 +145,9 @@ async function find(){const v=norm(sq.value.trim());if(v.length<2)return idle();
 $('#so').onclick=()=>{sd.showModal();sq.focus();sq.select();load();sq.value?find():idle()};$('#sx').onclick=()=>sd.close();sq.oninput=find;sd.onclick=e=>{if(e.target==sd)sd.close()};
 addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!vw.open){e.preventDefault();$('#so').click()}if(e.key=='Escape'&&!pan.hidden&&!vw.open&&!sd.open)shut()});
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;if(FG.firstChild){drawFan();mark(cur);if(tab=='ilan')fitFan(0)}});
+// מונה כניסות: מספר אקראי שנשמר במכשיר, בלי שם. פירוט במדיניות הפרטיות
+function bikur(){if(navigator.webdriver||document.hidden)return;try{let i=localStorage.bikur;if(!/^[a-f0-9]{24}$/.test(i||''))i=localStorage.bikur=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');fetch('api/bikur',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:i}),keepalive:true}).catch(()=>{})}catch(e){}}
+bikur();document.addEventListener('visibilitychange',bikur);
 //PODCAST
 //KESHER
 route();

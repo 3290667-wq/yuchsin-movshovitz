@@ -20,12 +20,14 @@ function notify(it){if(process.env.NO_MAIL)return;
  const t=`${it.kind=='kesher'?'הודעה חדשה':'תוספת חדשה ממתינה לאישורך'} באתר המשפחה.\n\nמאת: ${it.name}\nסוג: ${KIND[it.kind]}${it.about?'\nעל: '+it.about:''}${it.contact?'\nליצירת קשר: '+it.contact:''}\n\n${it.text}\n\n${it.files.length?'צורפו תמונות: '+it.files.length+'\n\n':''}לצפייה ולאישור: ${SITE}/ishur/`;
  const p=spawn(path.join(os.homedir(),'bin/send-mail'),['--to','3290667@gmail.com','--subject',`אתר המשפחה: ${KIND[it.kind]} מאת ${it.name.replace(/\s+/g,' ')}`],{stdio:['pipe','ignore','pipe']});
  p.stderr.on('data',d=>console.error('mail',String(d).slice(0,300)));p.on('error',e=>console.error('mail',e.message));p.on('close',c=>c&&console.error('mail exit',c,it.id));p.stdin.end(t)}
+const bik=require('./bikurim');
 http.createServer(async(q,r)=>{try{
  const u=new URL(q.url,'http://x'),p=u.pathname;
  if(q.method=='GET'&&p=='/api/tosafot')return send(r,200,items.filter(x=>x.status=='ok').map(x=>({id:x.id,who:x.who,about:x.about,kind:x.kind,text:x.text,name:x.name,files:x.files,at:x.okAt.slice(0,10)})));
  let m=/^\/api\/file\/([a-f0-9]{24}\.(jpg|png|webp))$/.exec(p);
  if(q.method=='GET'&&m){const it=items.find(x=>x.files.includes(m[1]));if(!it||it.status!='ok'&&!admin(q))return send(r,404,{});return send(r,200,fs.readFileSync(path.join(UP,m[1])),{'Content-Type':'image/'+(m[2]=='jpg'?'jpeg':m[2])})}
  if(q.method=='POST'&&q.headers['sec-fetch-site']&&q.headers['sec-fetch-site']!='same-origin')return send(r,403,{e:'הבקשה נחסמה'});
+ if(q.method=='POST'&&p=='/api/bikur'){if(limited(q,'b',400)||/bot|crawl|spider|headless|preview/i.test(q.headers['user-agent']||''))return send(r,200,{});const b=await body(q,300);if(/^[a-f0-9]{24}$/.test(b.id||''))bik.hit(b.id,admin(q));return send(r,200,{})}
  if(q.method=='POST'&&p=='/api/shlach'){
   if(limited(q,'s',12))return send(r,429,{e:'נשלחו הרבה הודעות בזמן קצר. אפשר לנסות שוב בעוד שעה.'});
   const b=await body(q,15e6);if(b.atar)return send(r,200,{ok:1});
@@ -40,6 +42,7 @@ http.createServer(async(q,r)=>{try{
  if(p=='/ishur/'&&q.method=='GET')return send(r,200,fs.readFileSync(path.join(__dirname,'ishur.html')),{'Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'});
  if(p=='/api/knisa'&&q.method=='POST'){if(limited(q,'k',20))return send(r,429,{e:'יותר מדי ניסיונות'});const b=await body(q,2000);if(!same(b.key||'',KEY))return send(r,401,{e:'הקוד שגוי'});return send(r,200,{ok:1},{'Set-Cookie':`ya=${SESS}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`})}
  if(p.startsWith('/api/ishur')){if(!admin(q))return send(r,401,{e:'צריך להיכנס'});
+  if(q.method=='GET'&&p=='/api/ishur/bikurim')return send(r,200,bik.stats());
   if(q.method=='GET')return send(r,200,[...items].reverse());
   const b=await body(q,50000),it=items.find(x=>x.id==b.id);if(!it)return send(r,404,{e:'לא נמצא'});
   if(b.do=='ok'){if(it.kind=='kesher')return send(r,400,{e:'הודעה פרטית לא מתפרסמת'});if(b.text!=null)it.text=S(b.text,6000);if(b.name!=null)it.name=S(b.name,80)||it.name;it.status='ok';it.okAt=new Date().toISOString()}
