@@ -1,5 +1,5 @@
 # אילן יוחסין משפחת מובשוביץ
-בנייה: python3 src/build.py. פריסה: sudo cp -r dist/. /opt/yuchsin/ . כתובת: https://mazkira.de/mishpacha-4476e4729a/ (פרטי, לא נבדק לנטפרי). מקורות גולמיים: sources/.
+בנייה: python3 src/build.py. פריסה: sudo cp -r dist/. /opt/yuchsin/ . כתובת: https://movshovitz.achvata.com/ (מ-28.12.2026; הכתובת הישנה ב-mazkira.de מפנה לשם; noindex; נטפרי לא נבדק). מקורות גולמיים: sources/.
 
 מבנה (נבנה מחדש 27.12.2026 לפי הרפרנס של עמיחי, x.com/TylerJBeauchamp/status/2135126507156906114): אפליקציה אחת במסך מלא, index.html.
 - מסכים: פודקאסט (ראו למטה), אילן (מניפה/רשימה), ארכיון, ציר הזמן, מקומות, הסיפור (וגם הכתבים והמחקר). חלונית לכל אדם ומקום, תצוגת מסמך כהה.
@@ -20,3 +20,4 @@
 - שושלות מקבילות וקשרי נישואין: research/findings/parallel-dynasties.json, מוצג בסוף «המחקר» (#n-parallel-dynasties). נושא חדש ב-TOPIC (src/pages.py) מוסיפים בסוף, כדי לא להזיז קישורי #r.
 - שיר מושר (28.12.2026): שדה audio בכתב ב-research/findings; נגן בראש הכתב (#t1) ובכרטיס רבי מרדכי הוכמן (#p2), song() ב-app2.py. קובץ לאתר: dist/media/tsiyon-tsiyon.mp3 (128k), מקור מלא: sources/audio. תמיד מסומן «ביצוע ממוחשב».
 - פודקאסט (28.12.2026): מסך #podcast, פרק #pod-1..4. src/podcast.py + podcast.json (זמני חלקים), ui/podcast.css, ui/podcast.js (נכנס ל-app.js במקום //PODCAST). השמע ב-dist/podcast, לא בגיט; נלקח בבנייה מ-../yuchsin-podcast/ep*/audio/v2. הוחלף פרק? לעדכן אורך ב-EP ואת podcast.json. קרדיטים CC BY חובה בתחתית המסך.
+- טפסים ואישור (28.12.2026): server/server.js (pm2 yuchsin, פורט 3078), מסך האישור server/ishur.html בכתובת /ishur/, מפתח ב-~/.secrets/yuchsin-admin.key. הנתונים ב-~/yuchsin-data, מחוץ לגיט. תוספת מאושרת מגיעה מ-api/tosafot לכרטיס האדם בלי בנייה. הטופס: src/ui/kesher.*. למי נשלח מייל: ~/yuchsin-data/mail-sent.tsv, לא לשלוח פעמיים.

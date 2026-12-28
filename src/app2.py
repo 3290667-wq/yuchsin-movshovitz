@@ -196,9 +196,9 @@ def build(G,STRIPS,LIFNEI,HASAR):
     data=dict(P=P,D=dd,T=tl,L=pl,root=dr['9'],me=ME,groups=[['השושלת',[dr['9']]]]+[[grp[k],roots[k]] for k in range(3,len(roots))],ilan=dr['ilan'])
     J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
     (D/'data.js').write_text('DATA='+J(data));(D/'search.js').write_text('SRCH='+J(SR));(D/'map.js').write_text('MAP='+(S/'worldmap.json').read_text())
-    (D/'app.css').write_text((U/'app.css').read_text()+(U/'saga.css').read_text()+(U/'podcast.css').read_text());(D/'app.js').write_text((U/'app.js').read_text().replace('//PODCAST',(U/'podcast.js').read_text()))
+    (D/'app.css').write_text((U/'app.css').read_text()+(U/'saga.css').read_text()+(U/'podcast.css').read_text()+(U/'kesher.css').read_text());(D/'app.js').write_text((U/'app.js').read_text().replace('//PODCAST',(U/'podcast.js').read_text()).replace('//KESHER',(U/'kesher.js').read_text()))
     v=hashlib.md5(b''.join((D/f).read_bytes() for f in('app.css','app.js','data.js','search.js','map.js'))).hexdigest()[:8]
-    tabs=[('ilan','אילן'),('saga','הסיפור'),('podcast','פודקאסט'),('arkhion','ארכיון'),('zman','ציר הזמן'),('mekomot','מקומות'),('sipur','הדורות')]
+    tabs=[('ilan','אילן'),('saga','הסיפור'),('podcast','פודקאסט'),('arkhion','ארכיון'),('zman','ציר הזמן'),('mekomot','מקומות'),('sipur','הדורות'),('kesher','צור קשר')]
     zoom=f'<div class="pill zm"><button data-z="-1" aria-label="הקטנה">{ic("minus")}</button><output>100%</output><button data-z="1" aria-label="הגדלה">{ic("plus")}</button></div><button class="pill rd fs" aria-label="מסך מלא">{ic("full")}</button>'
     seg=lambda n,o:f'<div class="pill seg" data-seg="{n}" role="group">'+''.join(f'<button data-v="{a}"{" class=on" if k==0 else ""}>{b}</button>' for k,(a,b) in enumerate(o))+'</div>'
     sel=lambda i,icn,lab,o:f'<label class="pill sel">{ic(icn)}<select id="{i}" aria-label="{lab}">'+''.join(f'<option value="{a}">{b}</option>' for a,b in o)+f'</select>{ic("down")}</label>'
@@ -212,10 +212,11 @@ def build(G,STRIPS,LIFNEI,HASAR):
 <section class="v sc" id="v-sipur" aria-label="הדורות" hidden><div class="read" data-r="sipur"><h1>משפחת מובשוביץ</h1><p class="sub">תשעה דורות של לויים, מנשויז שברוסיה הלבנה ועד היום</p>{story}<p class="end">נבנה בדצמבר 2026. האיורים נוצרו במחשב ואינם תיעוד. מקור וזכויות של כל תמונה כתובים לצידה בארכיון.</p></div><div class="read" data-r="ktavim" hidden><h1>הכתבים</h1><p class="sub">השיר «ציון, ציון», סיפורים מספרי המשפחה, תיאורי העיירה ונוסחי מצבות</p><nav class="toc">{side}</nav>{tx}</div><div class="read" data-r="mekhkar" hidden><h1>המחקר</h1><p class="sub">כל מה שנמצא, גם מה שעוד לא הוכח</p>{res}</div></section>
 <section class="v sc" id="v-saga" aria-label="סיפור המשפחה" hidden>{SAGA}</section>
 <section class="v sc" id="v-podcast" aria-label="פודקאסט" hidden>{POD}</section>
+<section class="v sc" id="v-kesher" aria-label="צור קשר ותוספות" hidden>{(U/"kesher.html").read_text()}</section>
 </main><nav id="tick" aria-label="פרקים"></nav><div class="fade"></div>
 <header><a class="wm" href="#ilan">משפחת מובשוביץ</a>
 <div class="mid" data-for="ilan"><button class="pill lgd" id="qt" aria-pressed="true"><i class="sw"></i><span>בהיר: עדיין במחקר</span><small>הסתרה</small></button></div><div class="mid" data-for="saga">{SNAV}</div><div class="mid" data-for="arkhion">{seg("gal",[("g","גלריה"),("i","אינדקס")])}</div><div class="mid" data-for="zman">{seg("tl",[("s","סיפורים"),("a","כל התאריכים")])}</div><div class="mid" data-for="mekomot">{seg("map",[("b","רוסיה הלבנה"),("i","ארץ ישראל"),("w","הכול")])}</div><div class="mid" data-for="sipur">{seg("read",[("sipur","הדורות"),("ktavim","הכתבים"),("mekhkar","המחקר")])}</div>
-<button class="pill" id="so">{ic("search")}<span>חיפוש</span><kbd>/</kbd></button></header>
+<a class="pill kh" href="#kesher" aria-label="צור קשר ותוספות">{I('<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>')}</a><button class="pill" id="so">{ic("search")}<span>חיפוש</span><kbd>/</kbd></button></header>
 <nav class="pill tabs" aria-label="ראשי">{"".join(f'<a href="#{a}">{b}</a>' for a,b in tabs)}</nav>
 <div class="tools"><div data-for="ilan">{sel("fd","layers","כמה דורות להציג",[(99,"כל הדורות"),(5,"5 דורות"),(6,"6 דורות"),(7,"7 דורות")])}{sel("fv","fan","צורת האילן",[("f","מניפה"),("l","רשימה")])}{zoom}</div><div data-for="arkhion">{sel("gk","filter","סוג הפריטים",[("",f"הכול, {len(DOCS)}")]+[(k,f"{KP[k]}, {sum(x['k']==k for x in DOCS)}") for k in site2.OR if any(x["k"]==k for x in DOCS)])}{zoom}</div><div data-for="zman">{zoom}</div><div data-for="mekomot"><button class="pill" data-doc="{IX['nesvizh-map-today']}">{ic("layers")}<span>מפת נשויז היום</span></button>{zoom}</div><div data-for="sipur"><button class="pill" id="pr">{ic("print")}<span>הורדה</span></button></div></div>
 {podcast.MINI}
@@ -228,5 +229,6 @@ def build(G,STRIPS,LIFNEI,HASAR):
     for f,t in TAB.items():
         if f!='index.html': (D/f).write_text(f'<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>משפחת מובשוביץ</title><script>location.replace("index.html"+(location.hash||"{t}"))</script><a href="index.html{t}">משפחת מובשוביץ</a></html>')
     (D/'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#f8f8f2"/><path d="M6 46a26 26 0 0110-20.500L26 38a10 10 0 00-4 8z" fill="#cdc2b0"/><path d="M17.500 24.500A26 26 0 0131 20v16a10 10 0 00-4 1z" fill="#b5dcb0"/><path d="M33 20a26 26 0 0113.500 4.500L37 37a10 10 0 00-4-1z" fill="#b3c9de"/><path d="M48 25.500A26 26 0 0158 46H42a10 10 0 00-4-8z" fill="#dfbcc2"/></svg>')
+    (D/'pratiyut.html').write_text((U/'pratiyut.html').read_text())
     (D/'docs.js').unlink(missing_ok=True)
     print('נבנה:',len(P),'אנשים,',len(DOCS),'פריטים,',len(texts),'כתבים,',len(pl),'מקומות,',rn,'ממצאים,',len(SR),'בחיפוש; מסמכים עם אנשים:',sum(bool(x['who']) for x in dd))

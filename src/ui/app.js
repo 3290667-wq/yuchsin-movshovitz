@@ -64,7 +64,7 @@ function person(i){const p=P[i],b=h('div'),w=path(i),tb=h('div',{class:'tb'});
  const so=()=>p.src.length?[h('ul',{class:'sl'},...p.src.map(([t,u])=>h('li',{},h('a',{href:u,rel:'noopener',target:'_blank'},t))))]:i[0]=='f'?[h('p',{},'נמסר מעמיחי, דצמבר 2026.')]:[h('p',{},'המקורות של הדור הזה מפורטים בתוך הסיפור ובדף המחקר.'),h('a',{class:'more',href:'#mekorot'},'לרשימת המקורות')];
  [['הסיפור',story],['משפחה',fam],['מקורות',so]].forEach(([t,f],n)=>tb.append(h('button',{class:n?'':'on',on:e=>{$$('button',tb).forEach(x=>x.classList.toggle('on',x==e.currentTarget));b.replaceChildren(...f())}},t)));b.append(...story());
  const way=h('div',{class:'way'});w.forEach((x,n)=>{if(n)way.append(h('span',{'aria-hidden':'true'},'‹'));way.append(x==i?P[x].s:h('button',{on:()=>go(x)},P[x].s))});
- panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',...wed(),p.q?h('div',{class:'qb'},h('i',{class:'sw'}),h('div',{},h('b',{},'עדיין במחקר, לא הוכח'),h('p',{},p.q))):'',contact(i),tb,b)}
+ panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',...wed(),p.q?h('div',{class:'qb'},h('i',{class:'sw'}),h('div',{},h('b',{},'עדיין במחקר, לא הוכח'),h('p',{},p.q))):'',contact(i),tb,b,extras(i))}
 
 /* פרטי קשר: גלויים לכולם, בלי קוד (עמיחי, 27.12.2026). הטלפונים הפרטיים ב-tel.js, שלא נכנס לגיט */
 const ctRow=([t,tel,mail,url])=>{const n=(tel||'').replace(/\D/g,''),wa=/^05/.test(n);return h('div',{class:'cx'},h('b',{},t),h('span',{},tel?h('a',{href:'tel:'+tel.replace(/[^\d+*]/g,''),dir:'ltr'},tel):'',wa?h('a',{href:'https://wa.me/972'+n.slice(1),rel:'noopener',target:'_blank'},'וואטסאפ'):'',mail?h('a',{href:'mailto:'+mail,dir:'ltr'},mail):'',url?h('a',{href:url,rel:'noopener',target:'_blank'},'לאתר'):''))};
@@ -119,10 +119,10 @@ function seg(n,v){const s=$(`[data-seg=${n}]`);$$('button',s).forEach(b=>b.class
 $$('[data-seg] button').forEach(b=>b.onclick=()=>{const n=b.parentNode.dataset.seg,v=b.dataset.v;if(n=='read')return go(v);seg(n,v);if(n!='map')$('#v-'+tab).scrollTop=0});
 
 /* ניווט */
-let tab=null;const TABS=['ilan','saga','podcast','arkhion','zman','mekomot','sipur'];
+let tab=null;const TABS=['ilan','saga','podcast','arkhion','zman','mekomot','sipur','kesher'];
 async function open(t){if(t!=tab){tab=t;document.body.dataset.tab=t;TABS.forEach(x=>$('#v-'+x).hidden=x!=t);$$('.tabs a').forEach(a=>{const o=a.hash=='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$$('[data-for]').forEach(d=>d.hidden=d.dataset.for!=t);tip.hidden=true;
  if(t=='ilan'){if(!FG.firstChild){drawFan();fitFan(0)}}if(t=='arkhion'&&!gal.firstChild)drawGal();if(t=='zman'&&!tl.firstChild)drawTl();if(t=='sipur'&&!tick.firstChild)read('sipur');if(t=='arkhion')out(t,6/+getComputedStyle(gal).getPropertyValue('--c'))}
- if(t=='mekomot')await drawMap()}
+ if(t=='kesher')drawKesher();if(t=='mekomot')await drawMap()}
 async function route(){const x=decodeURIComponent(location.hash.slice(1))||'ilan';if(vw.open)vw.close();if(sd.open)sd.close();
  if(P[x]||x=='dor-4'){const i=P[x]?x:DATA.me[5];if(!tab)await open('ilan');person(i);mark(i);if(tab=='ilan'&&node[i])toNode(i);cur=i;return}
  pan.hidden=true;mark();$$('.on',pins).forEach(b=>b.classList.remove('on'));cur=null;
@@ -143,9 +143,10 @@ function idle(){sr.replaceChildren(h('p',{},'חיפוש בשמות, בסיפור
 async function find(){const v=norm(sq.value.trim());if(v.length<2)return idle();await load();if(norm(sq.value.trim())!=v)return;const ws=v.split(/\s+/),hs=SRCH.map(x=>{if(!ws.every(w=>x[6].includes(w)))return null;let s=ws.every(w=>x[5].includes(w))?10:0;if(x[5].startsWith(v))s+=6;if(x[5].includes(v))s+=3;s+={'אדם':3,'מקום':2,'כתבים':1.5,'מסמך':1}[x[0]]||0;return[s,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]);
  sr.replaceChildren(h('p',{},hs.length?(hs.length==1?'תוצאה אחת':hs.length+' תוצאות')+(hs.length>60?', מוצגות 60 הראשונות':''):'לא נמצא. כדאי לנסות מילה אחת, או כתיב אחר.'),...hs.slice(0,60).map(([,x])=>{const w=sq.value.trim().split(/\s+/)[0],i=x[3].indexOf(w);return h('a',{class:'ht',href:x[4],on:e=>{e.preventDefault();sd.close();go(x[4].slice(1))}},h('small',{},x[0]+(x[2]?', '+x[2]:'')),h('b',{},x[1]),i>=0?h('span',{},(i>50?'…':'')+x[3].slice(Math.max(0,i-50),i),h('mark',{},w),x[3].slice(i+w.length,i+w.length+90)+'…'):'')}));sr.scrollTop=0}
 $('#so').onclick=()=>{sd.showModal();sq.focus();sq.select();load();sq.value?find():idle()};$('#sx').onclick=()=>sd.close();sq.oninput=find;sd.onclick=e=>{if(e.target==sd)sd.close()};
-addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&!vw.open){e.preventDefault();$('#so').click()}if(e.key=='Escape'&&!pan.hidden&&!vw.open&&!sd.open)shut()});
+addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!vw.open){e.preventDefault();$('#so').click()}if(e.key=='Escape'&&!pan.hidden&&!vw.open&&!sd.open)shut()});
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;if(FG.firstChild){drawFan();mark(cur);if(tab=='ilan')fitFan(0)}});
 //PODCAST
+//KESHER
 route();
 // נגן אחד בכל רגע, ונעצר כשסוגרים את הכרטיס או עוברים מסך
 document.addEventListener('play',e=>{const a=e.target;document.querySelectorAll('audio').forEach(x=>x!==a&&x.pause());if(a.id=='pa')return;const t=setInterval(()=>{if(a.paused)clearInterval(t);else if(!a.isConnected||!a.getClientRects().length)a.pause()},400)},true);

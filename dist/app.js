@@ -64,7 +64,7 @@ function person(i){const p=P[i],b=h('div'),w=path(i),tb=h('div',{class:'tb'});
  const so=()=>p.src.length?[h('ul',{class:'sl'},...p.src.map(([t,u])=>h('li',{},h('a',{href:u,rel:'noopener',target:'_blank'},t))))]:i[0]=='f'?[h('p',{},'נמסר מעמיחי, דצמבר 2026.')]:[h('p',{},'המקורות של הדור הזה מפורטים בתוך הסיפור ובדף המחקר.'),h('a',{class:'more',href:'#mekorot'},'לרשימת המקורות')];
  [['הסיפור',story],['משפחה',fam],['מקורות',so]].forEach(([t,f],n)=>tb.append(h('button',{class:n?'':'on',on:e=>{$$('button',tb).forEach(x=>x.classList.toggle('on',x==e.currentTarget));b.replaceChildren(...f())}},t)));b.append(...story());
  const way=h('div',{class:'way'});w.forEach((x,n)=>{if(n)way.append(h('span',{'aria-hidden':'true'},'‹'));way.append(x==i?P[x].s:h('button',{on:()=>go(x)},P[x].s))});
- panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',...wed(),p.q?h('div',{class:'qb'},h('i',{class:'sw'}),h('div',{},h('b',{},'עדיין במחקר, לא הוכח'),h('p',{},p.q))):'',contact(i),tb,b)}
+ panel(h('div',{class:'hd'},av(i),h('div',{},h('h2',{},p.n),h('p',{},[p.g,p.y].filter(Boolean).join(', ')))),node[i]?h('div',{class:'ac'},h('button',{class:'dkb',on:()=>{if($('#fv').value=='l'){$('#fv').value='f';$('#fv').onchange({target:$('#fv')})}if(mob())pan.hidden=true;toNode(i)}},icon('<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'),'הצגה באילן')):'',w.length>1?way:'',...wed(),p.q?h('div',{class:'qb'},h('i',{class:'sw'}),h('div',{},h('b',{},'עדיין במחקר, לא הוכח'),h('p',{},p.q))):'',contact(i),tb,b,extras(i))}
 
 /* פרטי קשר: גלויים לכולם, בלי קוד (עמיחי, 27.12.2026). הטלפונים הפרטיים ב-tel.js, שלא נכנס לגיט */
 const ctRow=([t,tel,mail,url])=>{const n=(tel||'').replace(/\D/g,''),wa=/^05/.test(n);return h('div',{class:'cx'},h('b',{},t),h('span',{},tel?h('a',{href:'tel:'+tel.replace(/[^\d+*]/g,''),dir:'ltr'},tel):'',wa?h('a',{href:'https://wa.me/972'+n.slice(1),rel:'noopener',target:'_blank'},'וואטסאפ'):'',mail?h('a',{href:'mailto:'+mail,dir:'ltr'},mail):'',url?h('a',{href:url,rel:'noopener',target:'_blank'},'לאתר'):''))};
@@ -119,10 +119,10 @@ function seg(n,v){const s=$(`[data-seg=${n}]`);$$('button',s).forEach(b=>b.class
 $$('[data-seg] button').forEach(b=>b.onclick=()=>{const n=b.parentNode.dataset.seg,v=b.dataset.v;if(n=='read')return go(v);seg(n,v);if(n!='map')$('#v-'+tab).scrollTop=0});
 
 /* ניווט */
-let tab=null;const TABS=['ilan','saga','podcast','arkhion','zman','mekomot','sipur'];
+let tab=null;const TABS=['ilan','saga','podcast','arkhion','zman','mekomot','sipur','kesher'];
 async function open(t){if(t!=tab){tab=t;document.body.dataset.tab=t;TABS.forEach(x=>$('#v-'+x).hidden=x!=t);$$('.tabs a').forEach(a=>{const o=a.hash=='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$$('[data-for]').forEach(d=>d.hidden=d.dataset.for!=t);tip.hidden=true;
  if(t=='ilan'){if(!FG.firstChild){drawFan();fitFan(0)}}if(t=='arkhion'&&!gal.firstChild)drawGal();if(t=='zman'&&!tl.firstChild)drawTl();if(t=='sipur'&&!tick.firstChild)read('sipur');if(t=='arkhion')out(t,6/+getComputedStyle(gal).getPropertyValue('--c'))}
- if(t=='mekomot')await drawMap()}
+ if(t=='kesher')drawKesher();if(t=='mekomot')await drawMap()}
 async function route(){const x=decodeURIComponent(location.hash.slice(1))||'ilan';if(vw.open)vw.close();if(sd.open)sd.close();
  if(P[x]||x=='dor-4'){const i=P[x]?x:DATA.me[5];if(!tab)await open('ilan');person(i);mark(i);if(tab=='ilan'&&node[i])toNode(i);cur=i;return}
  pan.hidden=true;mark();$$('.on',pins).forEach(b=>b.classList.remove('on'));cur=null;
@@ -143,7 +143,7 @@ function idle(){sr.replaceChildren(h('p',{},'חיפוש בשמות, בסיפור
 async function find(){const v=norm(sq.value.trim());if(v.length<2)return idle();await load();if(norm(sq.value.trim())!=v)return;const ws=v.split(/\s+/),hs=SRCH.map(x=>{if(!ws.every(w=>x[6].includes(w)))return null;let s=ws.every(w=>x[5].includes(w))?10:0;if(x[5].startsWith(v))s+=6;if(x[5].includes(v))s+=3;s+={'אדם':3,'מקום':2,'כתבים':1.5,'מסמך':1}[x[0]]||0;return[s,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]);
  sr.replaceChildren(h('p',{},hs.length?(hs.length==1?'תוצאה אחת':hs.length+' תוצאות')+(hs.length>60?', מוצגות 60 הראשונות':''):'לא נמצא. כדאי לנסות מילה אחת, או כתיב אחר.'),...hs.slice(0,60).map(([,x])=>{const w=sq.value.trim().split(/\s+/)[0],i=x[3].indexOf(w);return h('a',{class:'ht',href:x[4],on:e=>{e.preventDefault();sd.close();go(x[4].slice(1))}},h('small',{},x[0]+(x[2]?', '+x[2]:'')),h('b',{},x[1]),i>=0?h('span',{},(i>50?'…':'')+x[3].slice(Math.max(0,i-50),i),h('mark',{},w),x[3].slice(i+w.length,i+w.length+90)+'…'):'')}));sr.scrollTop=0}
 $('#so').onclick=()=>{sd.showModal();sq.focus();sq.select();load();sq.value?find():idle()};$('#sx').onclick=()=>sd.close();sq.oninput=find;sd.onclick=e=>{if(e.target==sd)sd.close()};
-addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&!vw.open){e.preventDefault();$('#so').click()}if(e.key=='Escape'&&!pan.hidden&&!vw.open&&!sd.open)shut()});
+addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!vw.open){e.preventDefault();$('#so').click()}if(e.key=='Escape'&&!pan.hidden&&!vw.open&&!sd.open)shut()});
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;if(FG.firstChild){drawFan();mark(cur);if(tab=='ilan')fitFan(0)}});
 /* פודקאסט: נגן אחד לארבעת הפרקים, ממשיך גם כשעוברים מסך, וזוכר איפה עצרו */
 const pa=$('#pa'),mini=$('#mini'),eps=$$('.ep'),KEY='yuchsin-pod';let PM={};try{PM=JSON.parse(localStorage[KEY]||'{}')}catch{}PM.at=PM.at||{};
@@ -172,6 +172,31 @@ $$('.sp1').forEach(b=>b.textContent='×'+(PM.rate||1));$('.go').onclick=()=>{if(
 $('.pb',mini).onclick=()=>en&&ptog(en);$('#mx').onclick=()=>{pa.pause();mini.hidden=true};$('a',mini).onclick=()=>en&&shw(en,true);
 if('mediaSession'in navigator)for(const[a,f]of[['play',()=>en&&pplay(en)],['pause',()=>pa.pause()],['seekbackward',()=>pskip(-15)],['seekforward',()=>pskip(30)],['previoustrack',()=>en>1&&pplay(en-1)],['nexttrack',()=>en&&en<4&&pplay(en+1)]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
 pbtn();
+
+/* צור קשר ותוספות מהמשפחה. שום תוספת לא מתפרסמת לפני אישור של עמיחי (server/) */
+const kf=$('#kf'),KW=$('#kw');let TS=[];
+const tosafot=fetch('api/tosafot').then(r=>r.ok?r.json():[]).then(x=>TS=x).catch(()=>[]);
+const tcard=(x,t)=>h('div',{class:'kt'},t&&x.about?h('b',{},x.about):'',x.text?h('p',{},x.text):'',...x.files.map(f=>h('a',{href:'api/file/'+f,target:'_blank',rel:'noopener'},h('img',{src:'api/file/'+f,alt:'תמונה ששלח בן משפחה',loading:'lazy'}))),h('small',{},'נוסף על ידי '+x.name));
+function extras(i){const b=h('div');tosafot.then(()=>{const l=TS.filter(x=>x.who==i);if(l.length)b.append(h('h3',{},'תוספות מהמשפחה'),...l.map(x=>tcard(x)))});b.append(h('button',{class:'pa2',on:()=>{pre=i;go('kesher')}},'יש לי תיקון או תוספת'));return b}
+let pre='';
+function drawKesher(){if(KW.options.length<2){KW.append(...Object.keys(P).map(i=>[P[i].n,i]).sort((a,b)=>a[0].localeCompare(b[0],'he')).map(([n,i])=>h('option',{value:i},n)));tosafot.then(()=>{const l=TS.filter(x=>!P[x.who]);if(l.length)$('#kl').append(h('h2',{},'תוספות מהמשפחה'),...l.map(x=>tcard(x,1)))})}
+ if(pre){kf.kind.value='tikun';KW.value=pre;pre=''}ks()}
+function ks(){const k=kf.kind.value,m=k=='kesher';$('#kwl').hidden=m;$('#kfl').hidden=m;$('#ktl').textContent={kesher:'ההודעה',tikun:'מה לתקן?',adam:'מי חסר, ואיך הוא קשור למשפחה?',sipur:'הסיפור או הזיכרון',tmuna:'מה רואים בתמונה?'}[k];$('#kno').textContent=m?'ההודעה מגיעה לעמיחי בלבד ולא מתפרסמת.':'עמיחי קורא כל תוספת לפני שהיא עולה לאתר. אם היא תאושר, השם שלך יופיע לידה. פרטי הקשר לא יוצגו.';$('.kb',kf).textContent=m?'שליחת ההודעה':'שליחה לאישור'}
+const kfn=()=>{const n=kf.files.files.length;$('#kfn').textContent=n?(n==1?'נבחרה תמונה אחת':'נבחרו '+n+' תמונות'):'בחירת תמונות'};
+kf.onchange=e=>{if(e.target.name=='kind')ks();if(e.target.id=='kfi')kfn()};
+/* הקטנה בדפדפן: מסירה גם את המיקום ששמור בתמונה */
+const shrink=async f=>{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2200/Math.max(b.width,b.height)),c=h('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)});const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)};
+kf.onsubmit=async e=>{e.preventDefault();const er=$('.ke',kf),bt=$('.kb',kf),k=kf.kind.value,m=k=='kesher',fs=m?[]:[...kf.files.files];er.textContent='';
+ if(!kf.elements.name.value.trim()){er.textContent='צריך לכתוב שם.';kf.elements.name.focus();return}
+ if(!kf.text.value.trim()&&!fs.length){er.textContent='צריך לכתוב משהו, או לצרף תמונה.';kf.text.focus();return}
+ if(fs.length>4){er.textContent='אפשר לצרף עד ארבע תמונות בכל פעם.';return}
+ bt.disabled=true;const was=bt.textContent;bt.textContent='שולח';
+ try{let im;try{im=await Promise.all(fs.map(shrink))}catch{throw Error('לא הצלחתי לפתוח את אחת התמונות. אפשר לשמור אותה בפורמט אחר ולנסות שוב.')}
+  const r=await fetch('api/shlach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:k,name:kf.elements.name.value,contact:kf.contact.value,who:m?'':KW.value,about:!m&&KW.value?P[KW.value].n:'',text:kf.text.value,files:im,atar:kf.atar.value})}).catch(()=>{throw Error('אין חיבור. הטקסט נשאר כאן, ואפשר לנסות שוב.')});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.e||'השליחה לא הצליחה. אפשר לנסות שוב.');
+  kf.text.value='';kf.files.value='';kfn();kf.hidden=true;const ok=$('#kok');ok.hidden=false;$('p',ok).textContent=m?'ההודעה נשלחה לעמיחי.':'התוספת נשלחה, ותעלה לאתר אחרי אישור.';ok.focus();$('#v-kesher').scrollTop=0}
+ catch(x){er.textContent=x.message}bt.disabled=false;bt.textContent=was};
+$('#kag').onclick=()=>{$('#kok').hidden=true;kf.hidden=false};
 
 route();
 // נגן אחד בכל רגע, ונעצר כשסוגרים את הכרטיס או עוברים מסך
