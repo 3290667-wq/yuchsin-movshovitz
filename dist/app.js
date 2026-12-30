@@ -37,6 +37,7 @@ function drawFan(){
    const m=(a0+a1)/2,rm=(r0+r1)/2,[x,y]=pol(rm,m),arc=(a0-a1)*rm,dp=r1-r0-16;let rot=-m*180/Math.PI;if(Math.cos(m)<0)rot+=180;const ring=d<3&&!p.q;if(ring)rot=90-m*180/Math.PI;
    const cap=[0,21,23,25,22,20,17,15.500,15][d]||14,ws=p.s.split(' ');let ln=[p.s];const len=l=>Math.max(...l.map(t=>t.length));let f=ring?cap:Math.min(cap,dp/(len(ln)*.47),arc*.72);
    if(!ring&&ws.length>1&&f<cap*.93&&arc>cap*2.1){let b=null;for(let j=1;j<ws.length;j++){const c=[ws.slice(0,j).join(' '),ws.slice(j).join(' ')];if(!b||len(c)<len(b))b=c}const f2=Math.min(cap,dp/(len(b)*.47),arc*.38);if(f2>f){ln=b;f=f2}}
+   if(ring&&d===1&&p.s.length>18)ln=[ws.slice(0,-1).join(' '),ws[ws.length-1]];
    const ys=p.ys&&!ring&&arc>f*(ln.length+1)*1.12,n=ln.length+(ys?.8:0),t=sv('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`},g);let yy=-(n-1)*f*.54+f*.32;
    ln.forEach(s=>{sv('text',{y:yy.toFixed(1),style:`font-size:${f.toFixed(1)}px`},t).textContent=s;yy+=f*1.08});if(ys)sv('text',{y:(yy-f*.12).toFixed(1),class:'y',style:`font-size:${(f*.72).toFixed(1)}px`},t).textContent=p.ys}
   if(d<maxd){let a=a0;const ks=kids(i),s=ks.reduce((s,x)=>s+wt[x],0);ks.forEach((c,n)=>{const b=a-(a0-a1)*wt[c]/s;rec(c,d+1,a,b,d==2?['#e9e5da','#e4dfd2','#dcd6c7','#e9e5da'][n%4]:d<2?['#f0ede3','#ebe7dc'][d]:col);a=b})}

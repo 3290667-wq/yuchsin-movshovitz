@@ -87,7 +87,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         elif a=='5': [link(x,q) for q in roots[2]]
         elif a=='4': P[x]['ch'].insert(0,y);P[y]['p']=x
         else: link(x,y)
-    P[dr['8']]['s']='רבי יוסף אליהו';P[dr['7']]['s']='רבי בנימין מנשויז'
+    P[dr['8']]['s']='רבי יוסף אליהו גבריאלוב';P[dr['7']]['s']='רבי בנימין מנשויז'
     import family;family.add_family(P,add,link,dr,idx)
     import unproven,saga,podcast;unproven.add_unproven(P,add,link,dr,idx);SAGA,SNAV=saga.saga(P,dr,unproven.by,idx);POD=podcast.podcast(P,DOCS,idx)
     ME=[dr[str(k)] for k in range(9,0,-1)]
