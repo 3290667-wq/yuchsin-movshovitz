@@ -30,7 +30,7 @@ function drawFan(){
  const kids=i=>P[i].ch.filter(x=>showQ||!P[x].q),wt={},w=(i,d)=>{const c=d>=maxd?[]:kids(i);return wt[i]=Math.max(c.reduce((s,x)=>s+w(x,d+1),0),P[i].q&&d?[0,15,7,4.6,3.2][d]||1.8:d<4?7:d<5?3.6:d<6?2.1:1)};w(DATA.root,0);let mx=0;FB=[0,0,0,0];
  const pol=(r,a)=>[r*Math.cos(a),-r*Math.sin(a)];
  (function rec(i,d,a0,a1,col){const p=P[i],g=sv('g',{class:p.q?'n q':'n','data-i':i},FG);col=TONE[i]||col;node[i]={g,d,a:(a0+a1)/2,r:d?(R[d-1]+R[d])/2:0};mx=Math.max(mx,R[d]);
-  if(!d){sv('circle',{r:R[0]-7,fill:'#fffffc'},g);sv('path',{d:`M${-R[0]+7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${R[0]-7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${-R[0]+7} 0Z`,fill:'#fffffc'},g);sv('text',{y:-3,style:'font-size:22px'},g).textContent='רבי בנימין';sv('text',{y:18,class:'y',style:'font-size:14px'},g).textContent='אבי רבי אליהו'}
+  if(!d){sv('circle',{r:R[0]-7,fill:'#fffffc'},g);sv('path',{d:`M${-R[0]+7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${R[0]-7} 0A${R[0]-7} ${R[0]-7} 0 1 1 ${-R[0]+7} 0Z`,fill:'#fffffc'},g);sv('text',{y:-3,style:'font-size:22px'},g).textContent='רבי בנימין';sv('text',{y:18,class:'y',style:'font-size:14px'},g).textContent='אבי יוסף אליהו'}
   else{const r0=R[d-1],r1=R[d],q=[pol(r0,a0),pol(r1,a0),pol(r1,a1),pol(r0,a1)].map(x=>x.map(v=>v.toFixed(1)).join(' ')),big=a0-a1>Math.PI?1:0;
    for(const [r,a] of [[r1,a0],[r1,a1],[r1,(a0+a1)/2]]){const z=pol(r,a);FB=[Math.min(FB[0],z[0]),Math.min(FB[1],z[1]),Math.max(FB[2],z[0]),Math.max(FB[3],z[1])]}
    sv('path',{d:`M${q[0]}L${q[1]}A${r1} ${r1} 0 ${big} 1 ${q[2]}L${q[3]}A${r0} ${r0} 0 ${big} 0 ${q[0]}Z`,fill:col,style:d>6?`fill-opacity:${1-(d-6)*.12}`:''},g);

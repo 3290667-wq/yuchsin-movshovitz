@@ -87,7 +87,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         elif a=='5': [link(x,q) for q in roots[2]]
         elif a=='4': P[x]['ch'].insert(0,y);P[y]['p']=x
         else: link(x,y)
-    P[dr['8']]['s']='רבי יוסף אליהו גבריאלוב';P[dr['7']]['s']='רבי בנימין מנשויז'
+    P[dr['8']]['s']='רבי יוסף אליהו';P[dr['7']]['s']='רבי בנימין מנשויז'
     import family;family.add_family(P,add,link,dr,idx)
     import unproven,saga,podcast;unproven.add_unproven(P,add,link,dr,idx);SAGA,SNAV=saga.saga(P,dr,unproven.by,idx);POD=podcast.podcast(P,DOCS,idx)
     ME=[dr[str(k)] for k in range(9,0,-1)]
@@ -113,7 +113,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         k=re.sub(r'\(.*?\)|,.*$| לבית .*$','',p['n']);k=re.sub(r'^(הרב ד״ר|פרופ׳|הרבנית|הרב|רבי|סרן|השופט) ','',k).replace(' הלוי','').strip()
         if i.startswith('p') and p['n']!=SPLIT and len(k.split())>1: pat.setdefault(k,[]).append(i)
     pat={k:v[0] for k,v in pat.items() if len(v)==1}
-    RX=[(re.compile(r'(?<!\S)(?<!מרדכי )[בלמוה]?'+re.escape(k)+r'(?![א-ת])'),i) for k,i in pat.items() if i!=ye]+[(re.compile(a),dr[b]) for a,b in((r'רבי נח(?! מלכוב| בן)','6'),(r'רבי מרדכי שלמה','5'),(r'הרב יוסף אליהו','4'),(r'רבי בנימין(?! מסטר| הלוי מוב)','7'),(r'רבי (?:יוסף )?אליהו(?! הלוי רייז| רייז)','8'))]
+    RX=[(re.compile(r'(?<!\S)(?<!מרדכי )[בלמוה]?'+re.escape(k)+r'(?![א-ת])'),i) for k,i in pat.items() if i!=ye]+[(re.compile(a),dr[b]) for a,b in((r'רבי נח(?! מלכוב| בן)','6'),(r'רבי מרדכי שלמה','5'),(r'הרב יוסף אליהו','4'),(r'רבי בנימין(?! מסטר| הלוי מוב)','7'),(r'רבי אליהו|רבי יוסף אליהו(?=, אביו של רבי בנימין|, רשום בנפרד)','8'))]
     who=lambda t:list(dict.fromkeys(i for r,i in RX if r.search(plain(t))))
     dd=[]
     for n,x in enumerate(DOCS):
