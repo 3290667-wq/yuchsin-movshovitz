@@ -113,7 +113,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         k=re.sub(r'\(.*?\)|,.*$| לבית .*$','',p['n']);k=re.sub(r'^(הרב ד״ר|פרופ׳|הרבנית|הרב|רבי|סרן|השופט) ','',k).replace(' הלוי','').strip()
         if i.startswith('p') and p['n']!=SPLIT and len(k.split())>1: pat.setdefault(k,[]).append(i)
     pat={k:v[0] for k,v in pat.items() if len(v)==1}
-    RX=[(re.compile(r'(?<!\S)[בלמוה]?'+re.escape(k)+r'(?![א-ת])'),i) for k,i in pat.items() if i!=ye]+[(re.compile(a),dr[b]) for a,b in((r'רבי נח(?! מלכוב| בן)','6'),(r'רבי מרדכי שלמה','5'),(r'הרב יוסף אליהו','4'),(r'רבי בנימין(?! מסטר| הלוי מוב)','7'),(r'רבי אליהו','8'))]
+    RX=[(re.compile(r'(?<!\S)(?<!מרדכי )[בלמוה]?'+re.escape(k)+r'(?![א-ת])'),i) for k,i in pat.items() if i!=ye]+[(re.compile(a),dr[b]) for a,b in((r'רבי נח(?! מלכוב| בן)','6'),(r'רבי מרדכי שלמה','5'),(r'הרב יוסף אליהו','4'),(r'רבי בנימין(?! מסטר| הלוי מוב)','7'),(r'רבי אליהו','8'))]
     who=lambda t:list(dict.fromkeys(i for r,i in RX if r.search(plain(t))))
     dd=[]
     for n,x in enumerate(DOCS):
