@@ -6,6 +6,9 @@ const KEY=(process.env.ADMIN_KEY||fs.readFileSync(path.join(os.homedir(),'.secre
 fs.mkdirSync(UP,{recursive:true,mode:0o700});
 let items=fs.existsSync(DB)?JSON.parse(fs.readFileSync(DB,'utf8')):[];
 const save=()=>{fs.writeFileSync(DB+'.tmp',JSON.stringify(items,null,1),{mode:0o600});fs.renameSync(DB+'.tmp',DB)};
+// קוד כניסה קצר (30.12.2026). העוגייה נגזרת מהמפתח הארוך ולא ממנו, ואחרי 40 טעויות ביממה מכל הכתובות יחד הוא ננעל; המפתח הארוך ממשיך לעבוד.
+const PINF=path.join(os.homedir(),'.secrets/yuchsin-admin.pin'),PIN=process.env.ADMIN_PIN||(fs.existsSync(PINF)?fs.readFileSync(PINF,'utf8').trim():'');
+let bad=0;setInterval(()=>{bad=0},864e5).unref();
 const sha=s=>crypto.createHash('sha256').update(s).digest(),same=(a,b)=>crypto.timingSafeEqual(sha(String(a)),sha(String(b)));
 const SESS=crypto.createHmac('sha256',KEY).update('session-v1').digest('hex');
 const admin=r=>same((/(?:^|; )ya=([^;]+)/.exec(r.headers.cookie||'')||[])[1]||'',SESS);
@@ -40,7 +43,7 @@ http.createServer(async(q,r)=>{try{
   for(const x of F){const n=crypto.randomBytes(12).toString('hex')+'.'+EXT(x);fs.writeFileSync(path.join(UP,n),x,{mode:0o600});it.files.push(n)}
   items.push(it);save();notify(it);return send(r,200,{ok:1})}
  if(p=='/ishur/'&&q.method=='GET')return send(r,200,fs.readFileSync(path.join(__dirname,'ishur.html')),{'Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'});
- if(p=='/api/knisa'&&q.method=='POST'){if(limited(q,'k',20))return send(r,429,{e:'יותר מדי ניסיונות'});const b=await body(q,2000);if(!same(b.key||'',KEY))return send(r,401,{e:'הקוד שגוי'});return send(r,200,{ok:1},{'Set-Cookie':`ya=${SESS}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`})}
+ if(p=='/api/knisa'&&q.method=='POST'){if(limited(q,'k',20))return send(r,429,{e:'יותר מדי ניסיונות'});const b=await body(q,2000);const k=b.key||'';if(!same(k,KEY)){if(bad>=40)return send(r,429,{e:'הכניסה בקוד ננעלה ליממה בגלל ניסיונות רבים'});if(!PIN||!same(k,PIN)){bad++;return send(r,401,{e:'הקוד שגוי'})}}return send(r,200,{ok:1},{'Set-Cookie':`ya=${SESS}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`})}
  if(p.startsWith('/api/ishur')){if(!admin(q))return send(r,401,{e:'צריך להיכנס'});
   if(q.method=='GET'&&p=='/api/ishur/bikurim')return send(r,200,bik.stats());
   if(q.method=='GET')return send(r,200,[...items].reverse());
