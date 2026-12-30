@@ -87,7 +87,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         elif a=='5': [link(x,q) for q in roots[2]]
         elif a=='4': P[x]['ch'].insert(0,y);P[y]['p']=x
         else: link(x,y)
-    P[dr['8']]['s']='רבי אליהו גבריאלוב';P[dr['7']]['s']='רבי בנימין מנשויז'
+    P[dr['8']]['s']='רבי יוסף אליהו גבריאלוב';P[dr['7']]['s']='רבי בנימין מנשויז'
     import family;family.add_family(P,add,link,dr,idx)
     import unproven,saga,podcast;unproven.add_unproven(P,add,link,dr,idx);SAGA,SNAV=saga.saga(P,dr,unproven.by,idx);POD=podcast.podcast(P,DOCS,idx)
     ME=[dr[str(k)] for k in range(9,0,-1)]
@@ -113,7 +113,7 @@ def build(G,STRIPS,LIFNEI,HASAR):
         k=re.sub(r'\(.*?\)|,.*$| לבית .*$','',p['n']);k=re.sub(r'^(הרב ד״ר|פרופ׳|הרבנית|הרב|רבי|סרן|השופט) ','',k).replace(' הלוי','').strip()
         if i.startswith('p') and p['n']!=SPLIT and len(k.split())>1: pat.setdefault(k,[]).append(i)
     pat={k:v[0] for k,v in pat.items() if len(v)==1}
-    RX=[(re.compile(r'(?<!\S)(?<!מרדכי )[בלמוה]?'+re.escape(k)+r'(?![א-ת])'),i) for k,i in pat.items() if i!=ye]+[(re.compile(a),dr[b]) for a,b in((r'רבי נח(?! מלכוב| בן)','6'),(r'רבי מרדכי שלמה','5'),(r'הרב יוסף אליהו','4'),(r'רבי בנימין(?! מסטר| הלוי מוב)','7'),(r'רבי אליהו','8'))]
+    RX=[(re.compile(r'(?<!\S)(?<!מרדכי )[בלמוה]?'+re.escape(k)+r'(?![א-ת])'),i) for k,i in pat.items() if i!=ye]+[(re.compile(a),dr[b]) for a,b in((r'רבי נח(?! מלכוב| בן)','6'),(r'רבי מרדכי שלמה','5'),(r'הרב יוסף אליהו','4'),(r'רבי בנימין(?! מסטר| הלוי מוב)','7'),(r'רבי (?:יוסף )?אליהו(?! הלוי רייז| רייז)','8'))]
     who=lambda t:list(dict.fromkeys(i for r,i in RX if r.search(plain(t))))
     dd=[]
     for n,x in enumerate(DOCS):
@@ -169,10 +169,10 @@ def build(G,STRIPS,LIFNEI,HASAR):
     (D/'files').mkdir(exist_ok=True)
     for s,g in(('darkei-avot-p1-7','darkei-avot'),('ateret-yisrael-p1-8','ateret-yisrael')): (D/'files'/(g+'.pdf')).write_bytes((S.parent/'sources/raw'/(s+'.pdf')).read_bytes())
     LIF=links(LIFNEI).replace('%%STRIPNES%%','<div class="strip">'+''.join(f'<button class="dz" data-doc="{IX[x]}"><img loading="lazy" src="media/{x}-t.webp" alt="{e(DOCS[IX[x]]["t"])}"></button>' for x in('nesvizh-2','nesvizh-1','nesvizh-3','nesvizh-4'))+'</div>')
-    idx('מחקר','לפני רבי אליהו','נשויז, מפקדים ופנקסים',LIF,'#lifnei')
+    idx('מחקר','לפני רבי יוסף אליהו','נשויז, מפקדים ופנקסים',LIF,'#lifnei')
     HAS='<li><b>ההוכחה הסופית לדור התשיעי.</b> «עטרת ישראל» אומר במפורש שהמשפחה באה מנשויז ושרבי בנימין היה בן רבי אליהו הלוי. במפקדי נשויז רשום בנימין בן אליהו, ושם אביו של אליהו הוא בנימין. מה שעוד יכריע: מצבה או רישום פטירה של רבי אליהו עם שם אביו.</li><li><b>אביגדור.</b> הוא עדיין לא נמצא במפקדי נשויז, אולי כי כיהן כרב בדשקובקה. כדאי לחפש אותו ברישומי דשקובקה.</li>'+links(HASAR)
     nm=(U/'names.html').read_text().replace('בשלושה דורות מתועדים אחים, בני אותו אב, עם שמות משפחה שונים. אח אחד נשאר הוכמן.','אצל בניו של רבי בנימין, ושוב אצל בניו של רבי נח, מתועדים אחים עם שמות משפחה שונים. אח אחד נקרא הוכמן.')
-    res=f'''<section class="chap" id="lifnei" data-t="לפני רבי אליהו"><h2>לפני רבי אליהו</h2>{LIF}</section><section class="chap" id="mifkadim" data-t="טבלאות המפקדים"><h2>טבלאות המפקדים</h2><p>רישומי נשויז כפי שתועתקו במאגר ג׳ואיש־ג׳ן ונשמרו באתר. השמות באותיות לטיניות, כמו במאגר. שני מספרים עם חץ הם הגיל במפקד הקודם והגיל במפקד הזה.</p>{CT}</section><section class="chap" id="kvatzim" data-t="קבצים להורדה"><h2>קבצים להורדה</h2><ul><li><a href="files/darkei-avot.pdf" download>«דרכי אבות», השער ושישה עמודים</a>, 3.7 מגה</li><li><a href="files/ateret-yisrael.pdf" download>«עטרת ישראל», שמונת העמודים הראשונים</a>, 3.1 מגה</li></ul></section><section class="chap" id="shemot" data-t="מהוכמן למובשוביץ">{links(nm)}</section><section class="chap" id="hasar" data-t="מה עוד חסר"><h2>מה עוד חסר</h2><ul>{HAS}</ul></section><section class="chap" id="kol" data-t="כל הממצאים"><h2>כל הממצאים</h2><p>{rn} ממצאים לפי נושא, עם תיקונים, הסתייגויות וקישורים. אלה רשימות העבודה כפי שנכתבו, ולכן יש בהן חזרות.</p><div class="toc">{nav}</div>{tp}</section><section class="chap" id="mekorot" data-t="מקורות"><h2>מקורות</h2>{links((U/"sources.html").read_text())}</section>'''
+    res=f'''<section class="chap" id="lifnei" data-t="לפני רבי יוסף אליהו"><h2>לפני רבי יוסף אליהו</h2>{LIF}</section><section class="chap" id="mifkadim" data-t="טבלאות המפקדים"><h2>טבלאות המפקדים</h2><p>רישומי נשויז כפי שתועתקו במאגר ג׳ואיש־ג׳ן ונשמרו באתר. השמות באותיות לטיניות, כמו במאגר. שני מספרים עם חץ הם הגיל במפקד הקודם והגיל במפקד הזה.</p>{CT}</section><section class="chap" id="kvatzim" data-t="קבצים להורדה"><h2>קבצים להורדה</h2><ul><li><a href="files/darkei-avot.pdf" download>«דרכי אבות», השער ושישה עמודים</a>, 3.7 מגה</li><li><a href="files/ateret-yisrael.pdf" download>«עטרת ישראל», שמונת העמודים הראשונים</a>, 3.1 מגה</li></ul></section><section class="chap" id="shemot" data-t="מהוכמן למובשוביץ">{links(nm)}</section><section class="chap" id="hasar" data-t="מה עוד חסר"><h2>מה עוד חסר</h2><ul>{HAS}</ul></section><section class="chap" id="kol" data-t="כל הממצאים"><h2>כל הממצאים</h2><p>{rn} ממצאים לפי נושא, עם תיקונים, הסתייגויות וקישורים. אלה רשימות העבודה כפי שנכתבו, ולכן יש בהן חזרות.</p><div class="toc">{nav}</div>{tp}</section><section class="chap" id="mekorot" data-t="מקורות"><h2>מקורות</h2>{links((U/"sources.html").read_text())}</section>'''
     # מקומות
     pl=[];done=set()
     PL=json.loads(re.sub(r'(\w+):\[',r'"\1":[',re.search(r'const PL=(\{.*?\});',(U/'places.js').read_text(),re.S)[1]).replace("'",'"'))
